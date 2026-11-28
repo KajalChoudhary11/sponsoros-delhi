@@ -1,0 +1,13 @@
+{
+  "name": "sponsoros-delhi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SponsorOS: sponsorship cash command center for NEXUS Delhi NCR (RISA Growth APM, Challenge B)",
+  "scripts": {
+    "test": "node --test tests/engine.test.js",
+    "seed": "node scripts/generate_seed.js",
+    "build": "node scripts/build_static.js",
+    "serve": "node scripts/build_static.js && npx --yes serve public -l 5173"
+  },
+  "engines": { "node": ">=18" }
+}

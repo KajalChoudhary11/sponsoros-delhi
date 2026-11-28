@@ -1,0 +1,6422 @@
+{
+ "generated_at": "2026-11-28T02:55:32.882Z",
+ "note": "SIMULATED data for the NEXUS Delhi NCR demo. All companies, people and amounts are fictional.",
+ "settings": {
+  "festival": "NEXUS Delhi NCR",
+  "data_label": "Simulated operating data (fictional companies). Historical tab = supplied CampusFest 2025 workbook.",
+  "window_start": "2026-12-01",
+  "as_of": "2027-01-07",
+  "opening_at": "2027-01-30T10:00:00+05:30",
+  "base_target": 2842000,
+  "stretch_target": 4530000,
+  "team": [
+   "Meher Sethi (Growth lead)",
+   "Arjun Bhalla (Enterprise)",
+   "Sana Qureshi (Enterprise)",
+   "Dev Malhotra (Enterprise)",
+   "Pooja Negi (Campus)",
+   "Tanvir Gill (Local)",
+   "Ritika Jain (Ops analyst)",
+   "Naman Kohli (Finance)"
+  ],
+  "team_hours": 1440,
+  "north_star": "Cleared sponsorship cash received before opening day, net of refunds, excluding GST. Barter, unpaid invoices, stall rent and post-event cash are tracked separately.",
+  "model_base": [
+   {
+    "segment": "finance",
+    "prospects": 100,
+    "talk_rate": 0.4,
+    "proposal_rate": 0.5,
+    "win_rate": 0.3,
+    "avg_deal": 200000,
+    "paid_pct": 0.8
+   },
+   {
+    "segment": "mobility_tech",
+    "prospects": 120,
+    "talk_rate": 0.4,
+    "proposal_rate": 0.5,
+    "win_rate": 0.25,
+    "avg_deal": 200000,
+    "paid_pct": 0.8
+   },
+   {
+    "segment": "consumer_media",
+    "prospects": 120,
+    "talk_rate": 0.35,
+    "proposal_rate": 0.5,
+    "win_rate": 0.2857,
+    "avg_deal": 100000,
+    "paid_pct": 0.75
+   },
+   {
+    "segment": "institutional",
+    "prospects": 40,
+    "talk_rate": 0.3,
+    "proposal_rate": 0.5,
+    "win_rate": 0.3333,
+    "avg_deal": 100000,
+    "paid_pct": 0.6
+   },
+   {
+    "segment": "local",
+    "prospects": 220,
+    "talk_rate": 0.4,
+    "proposal_rate": 0.5,
+    "win_rate": 0.3637,
+    "avg_deal": 25000,
+    "paid_pct": 0.88
+   }
+  ],
+  "model_stretch": [
+   {
+    "segment": "finance",
+    "prospects": 100,
+    "talk_rate": 0.5,
+    "proposal_rate": 0.5,
+    "win_rate": 0.32,
+    "avg_deal": 220000,
+    "paid_pct": 0.85
+   },
+   {
+    "segment": "mobility_tech",
+    "prospects": 120,
+    "talk_rate": 0.5,
+    "proposal_rate": 0.5,
+    "win_rate": 0.2667,
+    "avg_deal": 220000,
+    "paid_pct": 0.85
+   },
+   {
+    "segment": "consumer_media",
+    "prospects": 120,
+    "talk_rate": 0.4,
+    "proposal_rate": 0.5,
+    "win_rate": 0.3334,
+    "avg_deal": 115000,
+    "paid_pct": 0.8
+   },
+   {
+    "segment": "institutional",
+    "prospects": 40,
+    "talk_rate": 0.35,
+    "proposal_rate": 0.5,
+    "win_rate": 0.2858,
+    "avg_deal": 110000,
+    "paid_pct": 0.7
+   },
+   {
+    "segment": "local",
+    "prospects": 220,
+    "talk_rate": 0.4546,
+    "proposal_rate": 0.5,
+    "win_rate": 0.48,
+    "avg_deal": 30000,
+    "paid_pct": 0.9
+   }
+  ]
+ },
+ "campaigns": [
+  {
+   "id": "B1",
+   "rank": 1,
+   "name": "Objective-led packages + warm intros",
+   "kind": "acquisition",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "hypothesis": "Selling measurable outcomes (leads, trials, talent) through alumni/partner intros wins more and larger deals than logo packages. Historical evidence: all 24 CampusFest confirmations came from introductions or inbound.",
+   "ice": [
+    9,
+    8,
+    8
+   ],
+   "budget": 40000,
+   "spend": 26000,
+   "target_cash": 2550000,
+   "lift_target": 510000,
+   "start": "2026-12-01T11:00:00+05:30",
+   "end": "2027-01-09T11:00:00+05:30",
+   "status": "scale",
+   "kpi": "Proposal win rate on matured proposals",
+   "gate": {
+    "metric": "win_rate",
+    "min_sample": 10,
+    "scale": 0.35,
+    "stop": 0.15,
+    "label": "≥35% win after ≥10 matured proposals; <15% revise offer"
+   }
+  },
+  {
+   "id": "B2",
+   "rank": 2,
+   "name": "Cash-first closing",
+   "kind": "collection",
+   "owner": "Naman Kohli (Finance)",
+   "hypothesis": "Advance-on-signature terms and early invoices convert signed value into cleared cash before opening.",
+   "ice": [
+    8,
+    9,
+    7
+   ],
+   "budget": 15000,
+   "spend": 6000,
+   "target_cash": 370000,
+   "lift_target": 370000,
+   "start": "2026-12-10T11:00:00+05:30",
+   "end": "2027-01-29T11:00:00+05:30",
+   "status": "pilot",
+   "kpi": "Value-weighted on-time collection (cash-first terms)",
+   "gate": {
+    "metric": "on_time_collection",
+    "terms": "cash_first",
+    "min_sample": 10,
+    "scale": 0.85,
+    "stop": 0.6,
+    "label": "≥85% due cash on time; <60% escalate and stop late-risk pursuit"
+   }
+  },
+  {
+   "id": "B3",
+   "rank": 3,
+   "name": "Delhi Campus Alliance",
+   "kind": "acquisition",
+   "owner": "Pooja Negi (Campus)",
+   "hypothesis": "Multi-campus reach (clubs across 10-12 institutions) lets sponsors buy cheaper qualified engagements, lifting package value.",
+   "ice": [
+    9,
+    7,
+    7
+   ],
+   "budget": 35000,
+   "spend": 21000,
+   "target_cash": 850000,
+   "lift_target": 400000,
+   "start": "2026-12-01T11:00:00+05:30",
+   "end": "2027-01-04T11:00:00+05:30",
+   "status": "pilot",
+   "kpi": "Written club approvals + qualified upgrade opportunities",
+   "gate": {
+    "metric": "campus_approvals",
+    "scale": 5,
+    "upgrades": 3,
+    "stop": 3,
+    "by_day": 14,
+    "label": "5 approvals + 3 upgrade opps; <3 approvals by day 14 reduce scope"
+   }
+  },
+  {
+   "id": "B4",
+   "rank": 4,
+   "name": "Local food & retail marketplace",
+   "kind": "acquisition",
+   "owner": "Tanvir Gill (Local)",
+   "hypothesis": "Short-cycle ₹10-30K local rights close in 5-14 days and pay upfront.",
+   "ice": [
+    7,
+    7,
+    8
+   ],
+   "budget": 30000,
+   "spend": 16500,
+   "target_cash": 622000,
+   "lift_target": 270000,
+   "start": "2026-12-10T11:00:00+05:30",
+   "end": "2027-01-14T11:00:00+05:30",
+   "status": "pilot",
+   "kpi": "Fully paid deals; spend as % of cash",
+   "gate": {
+    "metric": "paid_deals",
+    "scale": 6,
+    "stop": 3,
+    "max_spend_ratio": 0.15,
+    "stop_spend_ratio": 0.25,
+    "by_day": 30,
+    "label": "≥6 paid deals and spend ≤15% of cash; <3 or >25% revise/stop"
+   }
+  },
+  {
+   "id": "B5",
+   "rank": 5,
+   "name": "Creator & mobility activations",
+   "kind": "acquisition",
+   "owner": "Dev Malhotra (Enterprise)",
+   "hypothesis": "Selective creator showcase and EV demo zone attract media and mobility budgets.",
+   "ice": [
+    8,
+    5,
+    5
+   ],
+   "budget": 15000,
+   "spend": 9000,
+   "target_cash": 138000,
+   "lift_target": 138000,
+   "start": "2026-12-01T11:00:00+05:30",
+   "end": "2026-12-30T11:00:00+05:30",
+   "status": "pilot",
+   "kpi": "Viable proposals with positive expected contribution",
+   "gate": {
+    "metric": "viable_proposals",
+    "scale": 3,
+    "by_day": 21,
+    "label": "≥3 viable proposals; none viable by day 21 reallocate"
+   }
+  },
+  {
+   "id": "B0",
+   "rank": 6,
+   "name": "Cold email blast (deprioritised baseline)",
+   "kind": "acquisition",
+   "owner": "Ritika Jain (Ops analyst)",
+   "hypothesis": "Kept only as a control. CampusFest 2025 cold email: 224 attempts, 0 confirmed partnerships, 7 opt-outs.",
+   "ice": [
+    3,
+    3,
+    9
+   ],
+   "budget": 0,
+   "spend": 0,
+   "target_cash": 0,
+   "lift_target": 0,
+   "start": "2026-12-01T11:00:00+05:30",
+   "end": "2026-12-20T11:00:00+05:30",
+   "status": "stopped",
+   "kpi": "Proposal win rate (control)",
+   "gate": {
+    "metric": "win_rate",
+    "min_sample": 5,
+    "scale": 0.35,
+    "stop": 0.15,
+    "label": "Control arm"
+   }
+  }
+ ],
+ "deals": [
+  {
+   "id": "D001",
+   "company": "Nivesh Nest",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 240000,
+   "probability": 1,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-16T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-15T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D002",
+   "company": "Upaay Pay",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 225000,
+   "probability": 1,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-03T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-21T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D003",
+   "company": "Ledgerline",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 200000,
+   "probability": 1,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-16T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D004",
+   "company": "Upaay Pay India",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 200000,
+   "probability": 1,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-02T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D005",
+   "company": "Bachat Labs",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 195000,
+   "probability": 1,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-31T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-21T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-19T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D006",
+   "company": "Neuronest AI",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 215000,
+   "probability": 1,
+   "p_timely": 0.595,
+   "expected_close": "2027-01-03T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-22T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D007",
+   "company": "Byteforge",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 185000,
+   "probability": 1,
+   "p_timely": 0.595,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-21T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D008",
+   "company": "Hirebridge Talent",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 190000,
+   "probability": 1,
+   "p_timely": 0.595,
+   "expected_close": "2027-01-02T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-20T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-22T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D009",
+   "company": "Stackwise",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 225000,
+   "probability": 1,
+   "p_timely": 0.432,
+   "expected_close": "2026-12-26T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-23T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D010",
+   "company": "National Gas Utility",
+   "persona": "PSU / Institutional",
+   "segment": "institutional",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 1,
+   "p_timely": 0.327,
+   "expected_close": "2026-12-31T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-21T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-24T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D011",
+   "company": "Upaay Pay Group",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 226710,
+   "probability": 0.136,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-16T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D012",
+   "company": "Nivesh Nest Studio",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 220000,
+   "probability": 0.136,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-14T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D013",
+   "company": "Gearshift EV",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 230000,
+   "probability": 0.136,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-13T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-15T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D014",
+   "company": "Codegram",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 175000,
+   "probability": 0.136,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-17T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D015",
+   "company": "Bharat Energy Board",
+   "persona": "PSU / Institutional",
+   "segment": "institutional",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 125000,
+   "probability": 0.136,
+   "p_timely": 0.45,
+   "expected_close": "2027-02-07T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-21T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D016",
+   "company": "Delhi Metro Innovation Cell",
+   "persona": "PSU / Institutional",
+   "segment": "institutional",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 110000,
+   "probability": 0.136,
+   "p_timely": 0.45,
+   "expected_close": "2027-02-04T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-16T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D017",
+   "company": "Bachat Labs Works",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 200000,
+   "probability": 0.083,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-22T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D018",
+   "company": "Sahi Invest",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 160000,
+   "probability": 0.083,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-22T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D019",
+   "company": "Tijori",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 180000,
+   "probability": 0.083,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-22T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D020",
+   "company": "Caseworks Consulting",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 170000,
+   "probability": 0.083,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-20T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-19T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D021",
+   "company": "Cloudkite",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 215000,
+   "probability": 0.083,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-22T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D022",
+   "company": "Pathmotor",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 165000,
+   "probability": 0.083,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-20T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D023",
+   "company": "Voltyatra",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 185000,
+   "probability": 0.083,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-22T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D024",
+   "company": "Tijori Co",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 135000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-04T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D025",
+   "company": "Credora",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 130000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-03T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D026",
+   "company": "Ledgerline Group",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 140000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D027",
+   "company": "Ledgerline Works",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 165000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-03T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-14T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D028",
+   "company": "Bachat Labs Studio",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 160000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-01T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D029",
+   "company": "Codegram Hub",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 150000,
+   "probability": 0.044,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-03T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D030",
+   "company": "Datanest",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 140000,
+   "probability": 0.044,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-03T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D031",
+   "company": "Neuronest AI Hub",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 165000,
+   "probability": 0.044,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-03T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D032",
+   "company": "Prism GCC",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 160000,
+   "probability": 0.044,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-04T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D033",
+   "company": "Neuronest AI India",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 160000,
+   "probability": 0.044,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-01T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D034",
+   "company": "Sahi Invest India",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 135000,
+   "probability": 0.018,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D035",
+   "company": "Finlo",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 135000,
+   "probability": 0.018,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D036",
+   "company": "Rupee Rail",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 170000,
+   "probability": 0.018,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D037",
+   "company": "Bachat Labs India",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 165000,
+   "probability": 0.018,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D038",
+   "company": "Mintbridge",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 145000,
+   "probability": 0.018,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D039",
+   "company": "Tijori Labs",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 130000,
+   "probability": 0.018,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D040",
+   "company": "Chakra Mobility",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 155000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-12T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D041",
+   "company": "Hirebridge Talent Works",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 155000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D042",
+   "company": "Prism GCC Studio",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 155000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D043",
+   "company": "Hirebridge Talent Group",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 145000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D044",
+   "company": "Cloudkite Studio",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 130000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D045",
+   "company": "Stackwise Labs",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 170000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D046",
+   "company": "Upaay Pay Hub",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 180000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-01T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-21T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D047",
+   "company": "Credora Works",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 225000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-29T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D048",
+   "company": "Mintbridge Co",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 175000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-02T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-19T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-24T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D049",
+   "company": "Rupee Rail Hub",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 190000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D050",
+   "company": "Rideon Auto",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 215000,
+   "probability": 0,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-14T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-23T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-26T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D051",
+   "company": "Neuronest AI Labs",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 220000,
+   "probability": 0,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-01T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D052",
+   "company": "Gearshift EV Studio",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 220000,
+   "probability": 0,
+   "p_timely": 0.82,
+   "expected_close": "2026-12-31T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D053",
+   "company": "Voltyatra Labs",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 135000,
+   "probability": 0,
+   "p_timely": 0.82,
+   "expected_close": "2026-12-29T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-10T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D054",
+   "company": "Pathmotor India",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B1",
+   "owner": "Sana Qureshi (Enterprise)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 165000,
+   "probability": 0,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-03T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D055",
+   "company": "Soundwave Labs",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 120000,
+   "probability": 1,
+   "p_timely": 0.45,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-22T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-27T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-25T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D056",
+   "company": "Kurta Lane",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 140000,
+   "probability": 1,
+   "p_timely": 0.45,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-21T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-27T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-26T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D057",
+   "company": "Dhun Records",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 125000,
+   "probability": 1,
+   "p_timely": 0.327,
+   "expected_close": "2026-12-30T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-19T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-27T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D058",
+   "company": "Chai Point Co",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 135000,
+   "probability": 1,
+   "p_timely": 0.327,
+   "expected_close": "2026-12-27T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-28T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D059",
+   "company": "Sahi Invest Studio",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 160000,
+   "probability": 1,
+   "p_timely": 0.617,
+   "expected_close": "2026-12-31T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-29T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D060",
+   "company": "Pixelreel OTT",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 110000,
+   "probability": 0.136,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-16T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D061",
+   "company": "Freshleaf",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "negotiation",
+   "lost_from": null,
+   "amount": 125000,
+   "probability": 0.136,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-13T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Agree advance-on-signature terms",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D062",
+   "company": "Rangmanch Media",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.083,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-21T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D063",
+   "company": "Creatorly",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 105000,
+   "probability": 0.083,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-21T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D064",
+   "company": "Nimbu Drinks",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 115000,
+   "probability": 0.083,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-21T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D065",
+   "company": "Creatorly Group",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 95000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-31T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-05T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D066",
+   "company": "Freshleaf Group",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 105000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-01T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D067",
+   "company": "Dhun Records India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 115000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-01T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D068",
+   "company": "Chai Point Co Group",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-04T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D069",
+   "company": "Radio Rangeela FM",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D070",
+   "company": "Freshleaf Studio",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-12T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D071",
+   "company": "Chai Point Co Studio",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D072",
+   "company": "Radio Rangeela FM India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D073",
+   "company": "Pixelreel OTT Works",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D074",
+   "company": "Beatbox Audio",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D075",
+   "company": "Soundwave Labs India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 105000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-12T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D076",
+   "company": "Radio Rangeela FM Studio",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 115000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-05T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-20T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-22T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D077",
+   "company": "Dhun Records Hub",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 90000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-04T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-21T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-23T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D078",
+   "company": "Freshleaf Works",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B3",
+   "owner": "Pooja Negi (Campus)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 100000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-02T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D079",
+   "company": "Satya Sweets",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 1,
+   "p_timely": 0.501,
+   "expected_close": "2026-12-27T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-30T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D080",
+   "company": "Hauz Khas Brews",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-22T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-28T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-31T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D081",
+   "company": "Momo Junction",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-05T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-23T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-26T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2027-01-01T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D082",
+   "company": "Amar Colony Cafe",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2026-12-31T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-20T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2027-01-02T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D083",
+   "company": "Nehru Place Tech",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 1,
+   "p_timely": 0.69,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-19T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-22T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-26T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2027-01-03T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D084",
+   "company": "Karol Bagh Kicks",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2026-12-27T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-15T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D085",
+   "company": "Kulhad Cafe",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-01T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-24T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D086",
+   "company": "Malviya Momos",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2026-12-30T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D087",
+   "company": "Amar Colony Cafe Hub",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D088",
+   "company": "Book Bazaar",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 1,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-02T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-16T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-19T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D089",
+   "company": "Nehru Place Tech Hub",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.083,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-12T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D090",
+   "company": "Malviya Momos Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.083,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-15T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D091",
+   "company": "CP Juice Bar",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 0.083,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-16T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D092",
+   "company": "Kamla Nagar Eats",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.083,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-16T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-19T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-24T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D093",
+   "company": "Amar Colony Cafe Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.083,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-15T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-22T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D094",
+   "company": "Kulhad Cafe Co",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.083,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-14T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D095",
+   "company": "Paratha Wala",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-16T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D096",
+   "company": "Majnu Ka Tilla Bakes",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-19T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D097",
+   "company": "Book Bazaar Hub",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-19T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D098",
+   "company": "Daryaganj Prints",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-18T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D099",
+   "company": "Chaat Corner",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-18T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D100",
+   "company": "Rajouri Retail",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-16T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D101",
+   "company": "Rajouri Retail Works",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 15000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-20T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-11T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D102",
+   "company": "Amar Colony Cafe Studio",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.044,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-19T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D103",
+   "company": "Karol Bagh Kicks Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 25000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-21T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D104",
+   "company": "Book Bazaar Co",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-25T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D105",
+   "company": "Lajpat Threads",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 15000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-21T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D106",
+   "company": "Kulhad Cafe Studio",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-21T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D107",
+   "company": "Nehru Place Tech Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 15000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-25T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D108",
+   "company": "Daryaganj Prints Co",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-23T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D109",
+   "company": "Chaat Corner Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-24T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D110",
+   "company": "Karol Bagh Kicks Works",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-24T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D111",
+   "company": "Momo Junction Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-24T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D112",
+   "company": "Sarojini Styles",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-22T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D113",
+   "company": "Sarojini Styles Hub",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-23T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D114",
+   "company": "Majnu Ka Tilla Bakes Group",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 20000,
+   "probability": 0.018,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-24T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-08T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D115",
+   "company": "Paratha Wala Studio",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 20000,
+   "probability": 0,
+   "p_timely": 0.95,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-05T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-15T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D116",
+   "company": "Rajouri Retail Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 20000,
+   "probability": 0,
+   "p_timely": 0.95,
+   "expected_close": "2026-12-27T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D117",
+   "company": "GK Gelato",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 15000,
+   "probability": 0,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-01T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-17T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D118",
+   "company": "Book Bazaar Labs",
+   "persona": "Local business",
+   "segment": "local",
+   "cluster": "New Delhi",
+   "campaign_id": "B4",
+   "owner": "Tanvir Gill (Local)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 20000,
+   "probability": 0,
+   "p_timely": 0.95,
+   "expected_close": "2027-01-05T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-24T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D119",
+   "company": "Dhun Records Studio",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 135000,
+   "probability": 0.083,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-20T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-10T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D120",
+   "company": "Hirebridge Talent Labs",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 195000,
+   "probability": 0.083,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-20T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-19T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D121",
+   "company": "Kurta Lane Works",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 130000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-03T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-15T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D122",
+   "company": "Chai Point Co India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 130000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D123",
+   "company": "Nimbu Drinks Group",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 130000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-06T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D124",
+   "company": "Stylekart",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 110000,
+   "probability": 0.044,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D125",
+   "company": "Gearshift EV Group",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 165000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D126",
+   "company": "Byteforge Studio",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 170000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D127",
+   "company": "Voltyatra India",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 140000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D128",
+   "company": "Pathmotor Studio",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 155000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D129",
+   "company": "Byteforge Co",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Noida",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 170000,
+   "probability": 0.018,
+   "p_timely": 0.82,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D130",
+   "company": "Radio Rangeela FM Works",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 90000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2026-12-26T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D131",
+   "company": "Kurta Lane Hub",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 105000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-13T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-17T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-21T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D132",
+   "company": "Pathmotor Hub",
+   "persona": "Mobility / Tech / Talent",
+   "segment": "mobility_tech",
+   "cluster": "Gurugram",
+   "campaign_id": "B5",
+   "owner": "Dev Malhotra (Enterprise)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 175000,
+   "probability": 0,
+   "p_timely": 0.82,
+   "expected_close": "2027-01-04T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-16T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-21T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D133",
+   "company": "Creatorly Hub",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "signed",
+   "lost_from": null,
+   "amount": 80000,
+   "probability": 1,
+   "p_timely": 0.327,
+   "expected_close": "2026-12-28T18:00:00+05:30",
+   "effort_hours": 2,
+   "next_action": "Chase balance invoice",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-13T11:00:00+05:30"
+    },
+    {
+     "stage": "negotiation",
+     "at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+     "stage": "signed",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D134",
+   "company": "Soundwave Labs Co",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "proposal",
+   "lost_from": null,
+   "amount": 95000,
+   "probability": 0.083,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-23T18:00:00+05:30",
+   "effort_hours": 6,
+   "next_action": "Follow up on proposal; confirm approval timeline",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-18T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D135",
+   "company": "Arth Capital",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 110000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D136",
+   "company": "Nivesh Nest Group",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 105000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-04T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D137",
+   "company": "Saral Broking",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "talk",
+   "lost_from": null,
+   "amount": 85000,
+   "probability": 0.044,
+   "p_timely": 0.85,
+   "expected_close": "2027-02-02T18:00:00+05:30",
+   "effort_hours": 5,
+   "next_action": "Send objective-led package matched to stated KPI",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-14T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-19T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D138",
+   "company": "Glowmart",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 110000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D139",
+   "company": "Chai Point Co Works",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D140",
+   "company": "Dhun Records Labs",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 95000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D141",
+   "company": "Radio Rangeela FM Co",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D142",
+   "company": "Stylekart India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-11T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D143",
+   "company": "Stylekart Group",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 115000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-12T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D144",
+   "company": "Beatbox Audio Hub",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 85000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-14T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-07T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D145",
+   "company": "Pixelreel OTT India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D146",
+   "company": "Pixelreel OTT Labs",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-05T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-05T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D147",
+   "company": "Rangmanch Media Studio",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-10T17:00:00+05:30",
+   "created_at": "2026-12-03T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-03T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D148",
+   "company": "Nimbu Drinks Co",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 100000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-08T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-08T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D149",
+   "company": "Beatbox Audio India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 90000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-10T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D150",
+   "company": "Beatbox Audio Group",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 85000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-13T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-09T17:00:00+05:30",
+   "created_at": "2026-12-12T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D151",
+   "company": "Freshleaf Labs",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "prospect",
+   "lost_from": null,
+   "amount": 105000,
+   "probability": 0.018,
+   "p_timely": 0.62,
+   "expected_close": "2027-02-12T18:00:00+05:30",
+   "effort_hours": 3,
+   "next_action": "Research budget owner; request warm intro",
+   "next_action_due": "2027-01-11T17:00:00+05:30",
+   "created_at": "2026-12-10T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-10T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D152",
+   "company": "Mintbridge India",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 85000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-03T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-09T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-20T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-25T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D153",
+   "company": "Credora Hub",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Gurugram",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 105000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-26T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-01T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-01T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-03T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-12T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D154",
+   "company": "Kosh",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 105000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2026-12-27T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-02T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-02T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-08T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-10T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D155",
+   "company": "Bachat Labs Co",
+   "persona": "Fintech",
+   "segment": "finance",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "proposal",
+   "amount": 90000,
+   "probability": 0,
+   "p_timely": 0.85,
+   "expected_close": "2027-01-01T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-07T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-09T11:00:00+05:30"
+    },
+    {
+     "stage": "proposal",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-14T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D156",
+   "company": "Glowmart Co",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 105000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2026-12-31T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-06T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-06T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-12T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-16T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D157",
+   "company": "Snackora",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "New Delhi",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 90000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-05T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-11T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-11T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-19T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D158",
+   "company": "Stylekart Works",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 110000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2026-12-29T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-04T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-04T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-07T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-09T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  },
+  {
+   "id": "D159",
+   "company": "Creatorly India",
+   "persona": "Consumer / Media",
+   "segment": "consumer_media",
+   "cluster": "Noida",
+   "campaign_id": "B0",
+   "owner": "Ritika Jain (Ops analyst)",
+   "stage": "lost",
+   "lost_from": "talk",
+   "amount": 105000,
+   "probability": 0,
+   "p_timely": 0.62,
+   "expected_close": "2027-01-06T18:00:00+05:30",
+   "effort_hours": 0,
+   "next_action": "Closed lost: log reason",
+   "next_action_due": null,
+   "created_at": "2026-12-14T11:00:00+05:30",
+   "stage_history": [
+    {
+     "stage": "prospect",
+     "at": "2026-12-14T11:00:00+05:30"
+    },
+    {
+     "stage": "talk",
+     "at": "2026-12-16T11:00:00+05:30"
+    },
+    {
+     "stage": "lost",
+     "at": "2026-12-20T11:00:00+05:30"
+    }
+   ],
+   "simulated": true
+  }
+ ],
+ "invoices": [
+  {
+   "id": "INV001",
+   "deal_id": "D001",
+   "amount": 120000,
+   "terms": "cash_first",
+   "due_date": "2026-12-20",
+   "issued_at": "2026-12-15T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV002",
+   "deal_id": "D001",
+   "amount": 120000,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-15T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV003",
+   "deal_id": "D002",
+   "amount": 112500,
+   "terms": "cash_first",
+   "due_date": "2026-12-21",
+   "issued_at": "2026-12-16T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV004",
+   "deal_id": "D002",
+   "amount": 112500,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-16T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV005",
+   "deal_id": "D003",
+   "amount": 100000,
+   "terms": "standard",
+   "due_date": "2027-01-01",
+   "issued_at": "2026-12-17T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV006",
+   "deal_id": "D003",
+   "amount": 100000,
+   "terms": "standard",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-17T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV007",
+   "deal_id": "D004",
+   "amount": 100000,
+   "terms": "cash_first",
+   "due_date": "2026-12-23",
+   "issued_at": "2026-12-18T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV008",
+   "deal_id": "D004",
+   "amount": 100000,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-18T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV009",
+   "deal_id": "D005",
+   "amount": 97500,
+   "terms": "cash_first",
+   "due_date": "2026-12-24",
+   "issued_at": "2026-12-19T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV010",
+   "deal_id": "D005",
+   "amount": 97500,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-19T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV011",
+   "deal_id": "D006",
+   "amount": 107500,
+   "terms": "standard",
+   "due_date": "2027-01-04",
+   "issued_at": "2026-12-20T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV012",
+   "deal_id": "D006",
+   "amount": 107500,
+   "terms": "standard",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-20T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV013",
+   "deal_id": "D007",
+   "amount": 92500,
+   "terms": "cash_first",
+   "due_date": "2026-12-26",
+   "issued_at": "2026-12-21T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV014",
+   "deal_id": "D007",
+   "amount": 92500,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-21T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV015",
+   "deal_id": "D008",
+   "amount": 95000,
+   "terms": "cash_first",
+   "due_date": "2026-12-27",
+   "issued_at": "2026-12-22T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV016",
+   "deal_id": "D008",
+   "amount": 95000,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-22T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV017",
+   "deal_id": "D009",
+   "amount": 112500,
+   "terms": "standard",
+   "due_date": "2027-01-07",
+   "issued_at": "2026-12-23T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV018",
+   "deal_id": "D009",
+   "amount": 112500,
+   "terms": "standard",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-23T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV019",
+   "deal_id": "D010",
+   "amount": 50000,
+   "terms": "cash_first",
+   "due_date": "2026-12-29",
+   "issued_at": "2026-12-24T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV020",
+   "deal_id": "D010",
+   "amount": 50000,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-24T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV021",
+   "deal_id": "D055",
+   "amount": 60000,
+   "terms": "cash_first",
+   "due_date": "2026-12-30",
+   "issued_at": "2026-12-25T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV022",
+   "deal_id": "D055",
+   "amount": 60000,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-25T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV023",
+   "deal_id": "D056",
+   "amount": 70000,
+   "terms": "standard",
+   "due_date": "2027-01-10",
+   "issued_at": "2026-12-26T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV024",
+   "deal_id": "D056",
+   "amount": 70000,
+   "terms": "standard",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-26T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV025",
+   "deal_id": "D057",
+   "amount": 62500,
+   "terms": "cash_first",
+   "due_date": "2027-01-01",
+   "issued_at": "2026-12-27T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV026",
+   "deal_id": "D057",
+   "amount": 62500,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-27T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV027",
+   "deal_id": "D058",
+   "amount": 67500,
+   "terms": "cash_first",
+   "due_date": "2027-01-02",
+   "issued_at": "2026-12-28T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV028",
+   "deal_id": "D058",
+   "amount": 67500,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-28T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV029",
+   "deal_id": "D059",
+   "amount": 80000,
+   "terms": "standard",
+   "due_date": "2027-01-13",
+   "issued_at": "2026-12-29T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV030",
+   "deal_id": "D059",
+   "amount": 80000,
+   "terms": "standard",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-29T16:00:00+05:30",
+   "installment": 2
+  },
+  {
+   "id": "INV031",
+   "deal_id": "D079",
+   "amount": 25000,
+   "terms": "cash_first",
+   "due_date": "2027-01-04",
+   "issued_at": "2026-12-30T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV032",
+   "deal_id": "D080",
+   "amount": 20000,
+   "terms": "cash_first",
+   "due_date": "2027-01-05",
+   "issued_at": "2026-12-31T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV033",
+   "deal_id": "D081",
+   "amount": 25000,
+   "terms": "cash_first",
+   "due_date": "2027-01-06",
+   "issued_at": "2027-01-01T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV034",
+   "deal_id": "D082",
+   "amount": 20000,
+   "terms": "cash_first",
+   "due_date": "2027-01-07",
+   "issued_at": "2027-01-02T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV035",
+   "deal_id": "D083",
+   "amount": 20000,
+   "terms": "cash_first",
+   "due_date": "2027-01-08",
+   "issued_at": "2027-01-03T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV036",
+   "deal_id": "D084",
+   "amount": 25000,
+   "terms": "cash_first",
+   "due_date": "2026-12-20",
+   "issued_at": "2026-12-15T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV037",
+   "deal_id": "D085",
+   "amount": 20000,
+   "terms": "cash_first",
+   "due_date": "2026-12-21",
+   "issued_at": "2026-12-16T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV038",
+   "deal_id": "D086",
+   "amount": 25000,
+   "terms": "cash_first",
+   "due_date": "2026-12-22",
+   "issued_at": "2026-12-17T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV039",
+   "deal_id": "D087",
+   "amount": 25000,
+   "terms": "cash_first",
+   "due_date": "2026-12-23",
+   "issued_at": "2026-12-18T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV040",
+   "deal_id": "D088",
+   "amount": 20000,
+   "terms": "cash_first",
+   "due_date": "2026-12-24",
+   "issued_at": "2026-12-19T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV041",
+   "deal_id": "D133",
+   "amount": 40000,
+   "terms": "cash_first",
+   "due_date": "2026-12-25",
+   "issued_at": "2026-12-20T16:00:00+05:30",
+   "installment": 1
+  },
+  {
+   "id": "INV042",
+   "deal_id": "D133",
+   "amount": 40000,
+   "terms": "cash_first",
+   "due_date": "2027-01-21",
+   "issued_at": "2026-12-20T16:00:00+05:30",
+   "installment": 2
+  }
+ ],
+ "receipts": [
+  {
+   "id": "RCPT-0001",
+   "invoice_id": "INV001",
+   "deal_id": "D001",
+   "amount": 120000,
+   "cleared_at": "2026-12-19T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "Cheque"
+  },
+  {
+   "id": "RCPT-0002",
+   "invoice_id": "INV003",
+   "deal_id": "D002",
+   "amount": 112500,
+   "cleared_at": "2026-12-19T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0003",
+   "invoice_id": "INV005",
+   "deal_id": "D003",
+   "amount": 100000,
+   "cleared_at": "2026-12-31T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0004",
+   "invoice_id": "INV007",
+   "deal_id": "D004",
+   "amount": 100000,
+   "cleared_at": "2026-12-20T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "Cheque"
+  },
+  {
+   "id": "RCPT-0005",
+   "invoice_id": "INV009",
+   "deal_id": "D005",
+   "amount": 97500,
+   "cleared_at": "2026-12-23T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "UPI"
+  },
+  {
+   "id": "RCPT-0006",
+   "invoice_id": "INV011",
+   "deal_id": "D006",
+   "amount": 107500,
+   "cleared_at": "2027-01-06T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "NEFT"
+  },
+  {
+   "id": "RCPT-0007",
+   "invoice_id": "INV013",
+   "deal_id": "D007",
+   "amount": 92500,
+   "cleared_at": "2026-12-24T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "UPI"
+  },
+  {
+   "id": "RCPT-0008",
+   "invoice_id": "INV015",
+   "deal_id": "D008",
+   "amount": 95000,
+   "cleared_at": "2026-12-24T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0009",
+   "invoice_id": "INV019",
+   "deal_id": "D010",
+   "amount": 50000,
+   "cleared_at": "2026-12-28T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "Cheque"
+  },
+  {
+   "id": "RCPT-0010",
+   "invoice_id": "INV021",
+   "deal_id": "D055",
+   "amount": 60000,
+   "cleared_at": "2026-12-28T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0011",
+   "invoice_id": "INV025",
+   "deal_id": "D057",
+   "amount": 31250,
+   "cleared_at": "2027-01-03T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "Cheque"
+  },
+  {
+   "id": "RCPT-0012",
+   "invoice_id": "INV031",
+   "deal_id": "D079",
+   "amount": 25000,
+   "cleared_at": "2027-01-03T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "Cheque"
+  },
+  {
+   "id": "RCPT-0013",
+   "invoice_id": "INV032",
+   "deal_id": "D080",
+   "amount": 20000,
+   "cleared_at": "2027-01-03T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "UPI"
+  },
+  {
+   "id": "RCPT-0014",
+   "invoice_id": "INV033",
+   "deal_id": "D081",
+   "amount": 25000,
+   "cleared_at": "2027-01-03T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "NEFT"
+  },
+  {
+   "id": "RCPT-0015",
+   "invoice_id": "INV034",
+   "deal_id": "D082",
+   "amount": 20000,
+   "cleared_at": "2027-01-06T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "NEFT"
+  },
+  {
+   "id": "RCPT-0016",
+   "invoice_id": "INV036",
+   "deal_id": "D084",
+   "amount": 25000,
+   "cleared_at": "2026-12-18T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0017",
+   "invoice_id": "INV037",
+   "deal_id": "D085",
+   "amount": 20000,
+   "cleared_at": "2026-12-18T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0018",
+   "invoice_id": "INV038",
+   "deal_id": "D086",
+   "amount": 25000,
+   "cleared_at": "2026-12-21T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0019",
+   "invoice_id": "INV039",
+   "deal_id": "D087",
+   "amount": 25000,
+   "cleared_at": "2026-12-21T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0020",
+   "invoice_id": "INV040",
+   "deal_id": "D088",
+   "amount": 20000,
+   "cleared_at": "2026-12-21T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0021",
+   "invoice_id": "INV002",
+   "deal_id": "D001",
+   "amount": 120000,
+   "cleared_at": "2027-01-03T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "UPI"
+  },
+  {
+   "id": "RCPT-0022",
+   "invoice_id": "INV006",
+   "deal_id": "D003",
+   "amount": 100000,
+   "cleared_at": "2027-01-05T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "NEFT"
+  },
+  {
+   "id": "RCPT-0023",
+   "invoice_id": "INV010",
+   "deal_id": "D005",
+   "amount": 97500,
+   "cleared_at": "2027-01-03T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "UPI"
+  },
+  {
+   "id": "RCPT-0024",
+   "invoice_id": "INV031",
+   "deal_id": "D079",
+   "amount": 5000,
+   "cleared_at": "2027-01-05T12:00:00+05:30",
+   "type": "refund",
+   "mode": "NEFT",
+   "note": "Partial refund: reduced activation slot"
+  },
+  {
+   "id": "RCPT-0025",
+   "invoice_id": "INV004",
+   "deal_id": "D002",
+   "amount": 112500,
+   "cleared_at": "2027-01-04T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "NEFT"
+  },
+  {
+   "id": "RCPT-0026",
+   "invoice_id": "INV008",
+   "deal_id": "D004",
+   "amount": 100000,
+   "cleared_at": "2027-01-04T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "RTGS"
+  },
+  {
+   "id": "RCPT-0027",
+   "invoice_id": "INV012",
+   "deal_id": "D006",
+   "amount": 103750,
+   "cleared_at": "2027-01-04T15:00:00+05:30",
+   "type": "receipt",
+   "mode": "Cheque"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T001",
+   "title": "Escalate overdue consumer/media advances with brand finance contacts",
+   "owner": "Naman Kohli (Finance)",
+   "due": "2027-01-08",
+   "status": "open",
+   "campaign_id": "B2",
+   "deal_id": null,
+   "priority": "high",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-03T11:00:00+05:30"
+  },
+  {
+   "id": "T002",
+   "title": "Send cash-first term sheet to all negotiation-stage deals",
+   "owner": "Meher Sethi (Growth lead)",
+   "due": "2027-01-09",
+   "status": "open",
+   "campaign_id": "B2",
+   "deal_id": null,
+   "priority": "high",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-04T11:00:00+05:30"
+  },
+  {
+   "id": "T003",
+   "title": "Book alumni intro calls with 6 Gurugram GCC talent leads",
+   "owner": "Sana Qureshi (Enterprise)",
+   "due": "2027-01-10",
+   "status": "open",
+   "campaign_id": "B1",
+   "deal_id": null,
+   "priority": "medium",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-05T11:00:00+05:30"
+  },
+  {
+   "id": "T004",
+   "title": "Collect written approval from SRCC finance club",
+   "owner": "Pooja Negi (Campus)",
+   "due": "2027-01-05",
+   "status": "open",
+   "campaign_id": "B3",
+   "deal_id": null,
+   "priority": "medium",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2026-12-31T11:00:00+05:30"
+  },
+  {
+   "id": "T005",
+   "title": "Publish Food Carnival rate card v2 (₹12K / ₹20K / ₹30K)",
+   "owner": "Tanvir Gill (Local)",
+   "due": "2027-01-08",
+   "status": "open",
+   "campaign_id": "B4",
+   "deal_id": null,
+   "priority": "medium",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-03T11:00:00+05:30"
+  },
+  {
+   "id": "T006",
+   "title": "Decide: reallocate creator/mobility hours (no viable proposals by day 21)",
+   "owner": "Meher Sethi (Growth lead)",
+   "due": "2027-01-07",
+   "status": "open",
+   "campaign_id": "B5",
+   "deal_id": null,
+   "priority": "high",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-02T11:00:00+05:30"
+  },
+  {
+   "id": "T007",
+   "title": "Reconcile week-5 receipts against bank statement",
+   "owner": "Naman Kohli (Finance)",
+   "due": "2027-01-09",
+   "status": "open",
+   "campaign_id": "B2",
+   "deal_id": null,
+   "priority": "high",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-04T11:00:00+05:30"
+  },
+  {
+   "id": "T008",
+   "title": "Refresh forecast and gap note for Monday review",
+   "owner": "Ritika Jain (Ops analyst)",
+   "due": "2027-01-11",
+   "status": "open",
+   "campaign_id": null,
+   "deal_id": null,
+   "priority": "low",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-06T11:00:00+05:30"
+  },
+  {
+   "id": "T009",
+   "title": "Draft Future Finance outcome report template (opt-in leads)",
+   "owner": "Arjun Bhalla (Enterprise)",
+   "due": "2027-01-13",
+   "status": "open",
+   "campaign_id": "B1",
+   "deal_id": null,
+   "priority": "low",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2027-01-08T11:00:00+05:30"
+  },
+  {
+   "id": "T010",
+   "title": "Confirm venue capacity for Energy & Innovation pavilion",
+   "owner": "Dev Malhotra (Enterprise)",
+   "due": "2027-01-02",
+   "status": "done",
+   "campaign_id": "B1",
+   "deal_id": null,
+   "priority": "medium",
+   "source": "manual",
+   "rationale": "",
+   "created_at": "2026-12-28T11:00:00+05:30"
+  }
+ ],
+ "campuses": [
+  {
+   "id": "K01",
+   "institution": "IIT Delhi",
+   "club": "Robotics & AI society",
+   "approval": "approved",
+   "opt_ins": 420,
+   "upgrade_opportunities": 1,
+   "activation_cost": 6000,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K02",
+   "institution": "DTU",
+   "club": "Entrepreneurship cell",
+   "approval": "approved",
+   "opt_ins": 380,
+   "upgrade_opportunities": 1,
+   "activation_cost": 5000,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K03",
+   "institution": "NSUT",
+   "club": "Coding club",
+   "approval": "pending",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K04",
+   "institution": "IIIT Delhi",
+   "club": "Product & design club",
+   "approval": "approved",
+   "opt_ins": 260,
+   "upgrade_opportunities": 0,
+   "activation_cost": 4000,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K05",
+   "institution": "SRCC",
+   "club": "Finance & investment cell",
+   "approval": "pending",
+   "opt_ins": 0,
+   "upgrade_opportunities": 1,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K06",
+   "institution": "FMS Delhi",
+   "club": "Marketing club",
+   "approval": "declined",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K07",
+   "institution": "Hansraj College",
+   "club": "Commerce society",
+   "approval": "approved",
+   "opt_ins": 310,
+   "upgrade_opportunities": 0,
+   "activation_cost": 3000,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K08",
+   "institution": "Hindu College",
+   "club": "Creators collective",
+   "approval": "pending",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K09",
+   "institution": "Lady Shri Ram College",
+   "club": "Media society",
+   "approval": "pending",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K10",
+   "institution": "Miranda House",
+   "club": "Sustainability club",
+   "approval": "not_contacted",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K11",
+   "institution": "JNU",
+   "club": "Policy forum",
+   "approval": "not_contacted",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  },
+  {
+   "id": "K12",
+   "institution": "NIFT Delhi",
+   "club": "Fashion & lifestyle club",
+   "approval": "pending",
+   "opt_ins": 0,
+   "upgrade_opportunities": 0,
+   "activation_cost": 0,
+   "note": "Club-level approval only; no institutional logo use without written permission.",
+   "simulated": true
+  }
+ ],
+ "decisions": [
+  {
+   "id": "X001",
+   "campaign_id": "B0",
+   "decision": "stop",
+   "at": "2026-12-20T11:00:00+05:30",
+   "by": "Meher Sethi (Growth lead)",
+   "reason": "Cold email control: 1 win from 9 matured proposals and opt-out complaints; CampusFest 2025 cold email produced 0 confirmations. Hours moved to warm intros."
+  },
+  {
+   "id": "X002",
+   "campaign_id": "B1",
+   "decision": "scale",
+   "at": "2026-12-24T11:00:00+05:30",
+   "by": "Meher Sethi (Growth lead)",
+   "reason": "Win rate above 35% after 10+ matured proposals; extended alumni intro programme to Noida fintech cluster."
+  },
+  {
+   "id": "X003",
+   "campaign_id": "B3",
+   "decision": "hold",
+   "at": "2026-12-15T11:00:00+05:30",
+   "by": "Meher Sethi (Growth lead)",
+   "reason": "4 written club approvals by day 14 (gate: 5). Kept pilot scope, no roadshow spend until approvals reach 5."
+  }
+ ]
+}

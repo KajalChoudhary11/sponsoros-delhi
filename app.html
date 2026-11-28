@@ -1,0 +1,1195 @@
+<title>SponsorOS Delhi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky command bar + tab strip; working area on the left, AI copilot docked right on wide screens, drawer on narrow. */
+:root {
+  --bg: #F3F6F7; --surface: #FFFFFF; --surface-2: #EBF1F3; --ink: #13293D; --muted: #566778; --line: #D6E0E5;
+  --accent: #0B7A72; --accent-ink: #FFFFFF; --accent-soft: #DCF0ED;
+  --good: #1E7A3C; --good-soft: #E0F2E5; --warn: #935600; --warn-soft: #FBEED6;
+  --crit: #B3261E; --crit-soft: #FAE2DF; --info: #2D5C9C; --info-soft: #E2EBF7; --grid: #E2E9ED;
+  --scrim: rgba(13, 28, 40, .38); --shadow: 0 10px 30px rgba(19, 41, 61, .14);
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B151E; --surface: #12202C; --surface-2: #172838; --ink: #E3ECF2; --muted: #93A6B5; --line: #24384A;
+  --accent: #3CC2B3; --accent-ink: #052824; --accent-soft: #11332F;
+  --good: #5CC98A; --good-soft: #112E1D; --warn: #E9B34F; --warn-soft: #33270F;
+  --crit: #F28B80; --crit-soft: #3A1B18; --info: #8FB5EC; --info-soft: #16283E; --grid: #1D2F3F;
+  --scrim: rgba(0, 0, 0, .55); --shadow: 0 10px 30px rgba(0, 0, 0, .45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0B151E; --surface: #12202C; --surface-2: #172838; --ink: #E3ECF2; --muted: #93A6B5; --line: #24384A;
+  --accent: #3CC2B3; --accent-ink: #052824; --accent-soft: #11332F;
+  --good: #5CC98A; --good-soft: #112E1D; --warn: #E9B34F; --warn-soft: #33270F;
+  --crit: #F28B80; --crit-soft: #3A1B18; --info: #8FB5EC; --info-soft: #16283E; --grid: #1D2F3F;
+  --scrim: rgba(0, 0, 0, .55); --shadow: 0 10px 30px rgba(0, 0, 0, .45); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 1.05rem; font-weight: 600; }
+h3 { font-size: .95rem; font-weight: 600; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num, td.n, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 10px 8px; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; min-width: 0; }
+.brand h1 { font-size: 1.2rem; }
+.brand .sub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+.chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.chip.shared .dot { background: var(--good); }
+.chip.sandbox .dot { background: var(--warn); }
+.asof { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.asof input { width: 136px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { border: 0; background: none; padding: 8px 12px 10px; cursor: pointer; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab:hover { color: var(--ink); }
+
+/* shell */
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1180px) { .shell.with-ai { grid-template-columns: minmax(0, 1fr) 420px; } }
+main { padding-block: 18px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+.banner { border: 1px solid var(--line); background: var(--info-soft); color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.banner.warn { background: var(--warn-soft); }
+
+/* blocks */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.panel-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.panel-head .muted { font-size: 12px; }
+.panel-head .spacer { margin-left: auto; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } .grid2.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.kpi .v { font-family: var(--f-display); font-size: 1.65rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kpi .s { font-size: 12px; color: var(--muted); }
+.kpi.hero { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.meter { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); margin-top: 6px; }
+.meter > span { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); }
+.meter .mark { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--ink); opacity: .55; }
+
+/* pills */
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.p-good { background: var(--good-soft); color: var(--good); }
+.p-warn { background: var(--warn-soft); color: var(--warn); }
+.p-crit { background: var(--crit-soft); color: var(--crit); }
+.p-info { background: var(--info-soft); color: var(--info); }
+.p-mute { background: var(--surface-2); color: var(--muted); }
+.stage { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; font-weight: 500; }
+.stage.signed { background: var(--accent-soft); color: var(--accent); }
+.stage.lost { color: var(--muted); text-decoration: line-through; }
+.tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; margin-inline: -4px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-weight: 600; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--surface-2); }
+tfoot td { font-weight: 600; border-bottom: 0; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { border-color: transparent; background: none; }
+.btn.sm { padding: 3px 9px; font-size: 12px; }
+.btn.danger { color: var(--crit); }
+.btn:disabled { opacity: .5; cursor: default; }
+input, select, textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; min-width: 0; }
+textarea { resize: vertical; width: 100%; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.toolbar input[type=search] { flex: 1 1 200px; }
+.form { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form .full { grid-column: 1 / -1; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.field input, .field select, .field textarea { width: 100%; }
+.errors { color: var(--crit); font-size: 12.5px; display: grid; gap: 2px; }
+@media (max-width: 520px) { .form { grid-template-columns: minmax(0, 1fr); } }
+
+/* attention list */
+.alerts { display: grid; gap: 8px; }
+.alert { display: grid; grid-template-columns: 4px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px 8px 0; border-radius: 8px; background: var(--surface-2); }
+.alert .bar { align-self: stretch; border-radius: 4px 0 0 4px; }
+.alert.crit .bar { background: var(--crit); } .alert.warn .bar { background: var(--warn); } .alert.info .bar { background: var(--info); } .alert.good .bar { background: var(--good); }
+.alert b { font-weight: 600; }
+
+/* funnel */
+.funnel { display: grid; gap: 8px; }
+.frow { display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 13px; }
+.fbar { height: 22px; background: var(--surface-2); border-radius: 4px; position: relative; overflow: hidden; }
+.fbar > span { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 0 4px 4px 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; color: var(--accent-ink); font-family: var(--f-mono); font-size: 12px; font-weight: 600; min-width: 28px; }
+.fconv { font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-align: right; }
+
+/* chart */
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--f-body); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); padding: 5px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -110%); }
+
+/* bets */
+.bets { display: grid; gap: 12px; }
+.bet { display: grid; gap: 10px; }
+.bet-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.rank { font-family: var(--f-display); font-weight: 700; color: var(--accent); font-size: 1.1rem; min-width: 1.6em; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px 14px; }
+.stat .k { font-size: 11.5px; color: var(--muted); }
+.stat .v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: 500; }
+details summary { cursor: pointer; color: var(--accent); font-weight: 500; font-size: 13px; }
+
+/* drawer */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--surface); z-index: 41; box-shadow: var(--shadow); display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.drawer-head, .drawer-foot { padding: 14px 18px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+.drawer-foot { border-top: 1px solid var(--line); border-bottom: 0; justify-content: flex-end; flex-wrap: wrap; }
+.drawer-body { overflow-y: auto; padding: 16px 18px; display: grid; gap: 14px; align-content: start; }
+
+/* copilot */
+.ai { background: var(--surface); border-left: 1px solid var(--line); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0;
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 96px)); height: calc(100vh - var(--top-h, 96px) - env(safe-area-inset-top, 0px)); }
+@media (max-width: 1179px) { .ai { position: fixed; z-index: 42; top: 0; right: 0; bottom: 0; height: auto; width: min(460px, 100%); box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); } }
+.ai-head { display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.ai-log { overflow-y: auto; padding: 14px; display: grid; gap: 12px; align-content: start; }
+.msg { display: grid; gap: 6px; max-width: 100%; min-width: 0; }
+.msg .who { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.msg.user .body { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; justify-self: end; max-width: 92%; }
+.msg.user { justify-items: end; }
+.msg .body { overflow-wrap: anywhere; }
+.msg .body p + p, .msg .body ul + p, .msg .body p + ul { margin-top: 6px; }
+.msg .body ul { margin: 4px 0; padding-left: 18px; }
+.msg .body code { font-family: var(--f-mono); font-size: 12px; background: var(--surface-2); padding: 0 4px; border-radius: 4px; }
+.msg .body h4 { margin: 6px 0 2px; font-size: 13px; font-family: var(--f-display); }
+.msg .body table { font-size: 12px; margin: 6px 0; }
+.trace { font-size: 11.5px; color: var(--muted); font-family: var(--f-mono); }
+.proposal { border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; background: var(--surface); }
+.proposal .k { font-size: 12px; color: var(--muted); }
+.ai-foot { border-top: 1px solid var(--line); padding: 10px 14px; display: grid; gap: 8px; }
+.suggest { display: flex; gap: 6px; flex-wrap: wrap; }
+.suggest button { font-size: 12px; border: 1px solid var(--line); background: var(--surface-2); padding: 4px 9px; border-radius: 999px; cursor: pointer; text-align: left; }
+.suggest button:hover { border-color: var(--accent); }
+.ask { display: flex; gap: 8px; }
+.ask textarea { flex: 1; min-height: 40px; max-height: 140px; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 10px; z-index: 60; font-size: 13px; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+.inline-edit { width: 90px; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: rise .18s ease-out; } @keyframes rise { from { transform: translate(-50%, 8px); opacity: 0; } } }
+</style>
+
+<header class="top" id="top">
+  <div class="top-row">
+    <div class="brand"><h1>SponsorOS</h1><span class="sub">NEXUS Delhi NCR · sponsorship cash command center</span></div>
+    <span class="chip" id="modeChip"><span class="dot"></span><span id="modeText">Loading records…</span></span>
+    <label class="asof" for="asOf">As of <input type="date" id="asOf"></label>
+    <button class="btn primary" id="aiToggle" type="button">AI analyst</button>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+
+<div class="shell" id="shell">
+  <main id="main"><div class="panel empty">Loading the sponsorship records…</div></main>
+  <aside class="ai" id="ai" hidden aria-label="AI growth analyst">
+    <div class="ai-head">
+      <div><h2>AI growth analyst</h2><div class="small muted" id="aiStatus">Answers from the live records and the CampusFest 2025 dataset.</div></div>
+      <span style="margin-left:auto"></span>
+      <button class="btn sm ghost" id="aiClear" type="button">Clear</button>
+      <button class="btn sm ghost" id="aiClose" type="button" aria-label="Close AI analyst">Close</button>
+    </div>
+    <div class="ai-log" id="aiLog"></div>
+    <div class="ai-foot">
+      <div class="suggest" id="aiSuggest"></div>
+      <form class="ask" id="aiForm">
+        <textarea id="aiInput" rows="2" placeholder="Ask about cash, pipeline, bets, invoices or CampusFest 2025…"></textarea>
+        <div style="display:grid;gap:6px"><button class="btn primary" id="aiSend" type="submit">Ask</button><button class="btn sm" id="aiStop" type="button" hidden>Stop</button></div>
+      </form>
+    </div>
+  </aside>
+</div>
+<div id="drawerRoot"></div>
+<div id="toastRoot"></div>
+
+<script src="engine.js"></script>
+<script>
+"use strict";
+const E = window.SponsorEngine;
+const COLS = ["campaigns", "deals", "invoices", "receipts", "tasks", "campuses", "decisions"];
+const PREFIX = { campaigns: "B", deals: "D", invoices: "INV", receipts: "RCPT-", tasks: "T", campuses: "K", decisions: "X" };
+const TABS = [
+  ["command", "Command"], ["pipeline", "Pipeline"], ["payments", "Payments"], ["bets", "Bets & campaigns"],
+  ["tasks", "Tasks"], ["campus", "Campus alliance"], ["model", "Model & settings"], ["history", "CampusFest 2025 data"],
+];
+const SEG_LABEL = { finance: "Fintech / corporate", mobility_tech: "Mobility / tech / talent", consumer_media: "Consumer / media", institutional: "PSU / institutional", local: "Local business" };
+const DAY = 86400000;
+
+let S = null, M = null, SEED = null, HIST = null, histPromise = null;
+const ui = { tab: "command", q: "", fCamp: "", fStage: "", fOwner: "", fSeg: "", taskFilter: "open", taskOwner: "", histCutoff: "2025-04-11", scenario: null };
+
+// ---------------- formatting ----------------
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (v) => v == null || !isFinite(v) ? "N/A" : Math.abs(v) >= 100000 ? (v < 0 ? "−" : "") + "₹" + (Math.abs(v) / 100000).toFixed(2) + "L" : (v < 0 ? "−" : "") + "₹" + Math.round(Math.abs(v)).toLocaleString("en-IN");
+const pct = (v, d = 0) => v == null || !isFinite(v) ? "N/A" : (v * 100).toFixed(d) + "%";
+const dshort = (s) => { if (!s) return "—"; const d = new Date(Date.parse(String(s).length === 10 ? s + "T12:00:00+05:30" : s) + 5.5 * 3600000); return d.toISOString().slice(8, 10) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]; };
+const ymd = (s) => (s ? String(s).slice(0, 10) : "");
+const isoAt = (d, hh = "12:00") => (d ? `${d}T${hh}:00+05:30` : null);
+const dayOf = (s) => S ? Math.floor((Date.parse(ymd(s) + "T12:00:00+05:30") - Date.parse(S.settings.window_start + "T00:00:00+05:30")) / DAY) + 1 : null;
+const nowIso = () => isoAt(S.settings.as_of, new Date().toTimeString().slice(0, 5));
+const campName = (id) => (S.campaigns.find((c) => c.id === id) || {}).name || id || "—";
+const VERDICT = { scale: ["p-good", "Scale"], hold: ["p-warn", "Hold"], pivot_stop: ["p-crit", "Pivot / stop"], insufficient_data: ["p-info", "Need data"] };
+const verdictPill = (v) => { const [c, l] = VERDICT[v] || ["p-mute", v || "—"]; return `<span class="pill ${c}">${esc(l)}</span>`; };
+const STATUS_PILL = { scale: "p-good", pilot: "p-info", hold: "p-warn", pivot: "p-warn", stopped: "p-mute" };
+function toast(msg) {
+  const r = document.getElementById("toastRoot");
+  r.innerHTML = `<div class="toast" role="status">${esc(msg)}</div>`;
+  clearTimeout(toast.t); toast.t = setTimeout(() => (r.innerHTML = ""), 4200);
+}
+function newId(col) { return PREFIX[col] + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(Math.random() * 36).toString(36).toUpperCase(); }
+const cleanDoc = (o) => JSON.parse(JSON.stringify(o));
+
+// ---------------- storage: shared db when writable, otherwise a browser sandbox ----------------
+const LS_KEY = "sponsoros.delhi.sandbox.v1";
+const Store = {
+  mode: "loading", db: null, user: null, listeners: [],
+  lsGet() { try { const v = localStorage.getItem(LS_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  lsSet(state) { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); return true; } catch (e) { return false; } },
+  lsClear() { try { localStorage.removeItem(LS_KEY); } catch (e) {} },
+  useLocal(state, mode) { this.mode = mode; S = cleanDoc(state); this.lsSet(S); changed(); },
+  async put(col, doc) {
+    doc = cleanDoc(doc);
+    if (this.mode === "shared") {
+      try { await this.db.collection(col).doc(doc.id).set(doc); return true; }
+      catch (e) { return this.writeFailed(e, () => this.put(col, doc)); }
+    }
+    const arr = S[col]; const i = arr.findIndex((x) => x.id === doc.id);
+    if (i >= 0) arr[i] = doc; else arr.push(doc);
+    this.lsSet(S); changed(); return true;
+  },
+  async del(col, id) {
+    if (this.mode === "shared") { try { await this.db.collection(col).doc(id).delete(); return true; } catch (e) { return this.writeFailed(e, () => this.del(col, id)); } }
+    S[col] = S[col].filter((x) => x.id !== id); this.lsSet(S); changed(); return true;
+  },
+  async setSettings(patch) {
+    const next = Object.assign({}, S.settings, patch);
+    if (this.mode === "shared") { try { await this.db.doc("meta/settings").set(cleanDoc(next)); return true; } catch (e) { return this.writeFailed(e, () => this.setSettings(patch)); } }
+    S.settings = next; this.lsSet(S); changed(); return true;
+  },
+  async writeFailed(e, retry) {
+    if (e && (e.code === "invalid_argument" || e.code === "not_granted" || e.code === "revoked")) {
+      // This viewer may read the shared records but not change them: continue in a private sandbox copy.
+      this.useLocal(S, "sandbox");
+      toast("You have view access to the shared data, so edits now save to your own sandbox copy in this browser.");
+      return retry();
+    }
+    toast("Could not save: " + ((e && e.message) || "unknown error") + ". Try again.");
+    return false;
+  },
+  async resetTo(seed) {
+    const st = cleanDoc(seed);
+    if (this.mode !== "shared") { this.useLocal({ settings: st.settings, ...Object.fromEntries(COLS.map((c) => [c, st[c] || []])) }, this.mode === "shared" ? "shared" : this.mode); return; }
+    toast("Restoring demo data…");
+    try {
+      await this.db.doc("meta/settings").set(st.settings);
+      for (const c of COLS) {
+        const want = new Map((st[c] || []).map((d) => [d.id, d]));
+        for (const d of S[c].slice()) if (!want.has(d.id)) await this.db.collection(c).doc(d.id).delete();
+        for (const d of want.values()) await this.db.collection(c).doc(d.id).set(d);
+      }
+      toast("Demo data restored.");
+    } catch (e) { return this.writeFailed(e, () => this.resetTo(seed)); }
+  },
+};
+
+function subscribeDb(db) {
+  return new Promise((resolve) => {
+    const got = new Set(); const need = COLS.length + 1;
+    const tmp = { settings: null }; COLS.forEach((c) => (tmp[c] = []));
+    const done = () => { if (got.size >= need && !resolve.done) { resolve.done = true; resolve(tmp); } };
+    const timer = setTimeout(() => { if (!resolve.done) { resolve.done = true; resolve(got.size ? tmp : null); } }, 10000);
+    db.doc("meta/settings").onSnapshot((snap) => {
+      tmp.settings = snap.exists ? snap.data() : null; got.add("settings");
+      if (Store.mode === "shared") { S.settings = tmp.settings || S.settings; changed(); }
+      done(); if (got.size >= need) clearTimeout(timer);
+    }, () => { got.add("settings"); done(); });
+    for (const c of COLS) {
+      db.collection(c).onSnapshot((snap) => {
+        tmp[c] = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); got.add(c);
+        if (Store.mode === "shared") { S[c] = tmp[c]; changed(); }
+        done(); if (got.size >= need) clearTimeout(timer);
+      }, () => { got.add(c); done(); });
+    }
+  });
+}
+
+async function boot() {
+  buildTabs(); wireChrome();
+  SEED = await fetch("data/seed.json").then((r) => r.json()).catch(() => null);
+  const seedState = SEED && { settings: SEED.settings, ...Object.fromEntries(COLS.map((c) => [c, SEED[c] || []])) };
+  let db = null, user = null;
+  if (window.claude && typeof window.claude.use === "function") {
+    [db, user] = await Promise.all([window.claude.use("db").catch(() => null), window.claude.use("user").catch(() => null)]);
+  }
+  Store.db = db; Store.user = user;
+  if (db) {
+    const snap = await subscribeDb(db);
+    let canWrite = null;
+    try { canWrite = user ? await user.can("data.write") : null; } catch (e) { canWrite = null; }
+    const hasShared = snap && snap.settings && snap.deals.length;
+    if (hasShared && canWrite !== false) { Store.mode = "shared"; S = snap; changed(); return; }
+    const local = Store.lsGet();
+    if (local && local.settings) { Store.useLocal(local, "sandbox"); return; }
+    Store.useLocal(hasShared ? snap : seedState, "sandbox"); return;
+  }
+  const local = Store.lsGet();
+  Store.useLocal(local && local.settings ? local : seedState, "local");
+}
+
+// ---------------- render loop ----------------
+let renderQueued = false;
+function changed() {
+  if (!S || !S.settings) return;
+  if (renderQueued) return; renderQueued = true;
+  requestAnimationFrame(() => { renderQueued = false; M = E.computeMetrics(S); renderChrome(); renderView(); });
+}
+function buildTabs() {
+  document.getElementById("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="false" type="button">${l}</button>`).join("");
+}
+function setTab(k) { if (!TABS.some((t) => t[0] === k)) k = "command"; ui.tab = k; if (location.hash.slice(1) !== k) history.replaceState(null, "", "#" + k); renderChrome(); renderView(); window.scrollTo(0, 0); }
+function renderChrome() {
+  document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === ui.tab)));
+  const chip = document.getElementById("modeChip"), txt = document.getElementById("modeText");
+  chip.className = "chip " + (Store.mode === "shared" ? "shared" : "sandbox");
+  txt.textContent = Store.mode === "shared" ? "Shared team data · saved live" : Store.mode === "sandbox" ? "Your sandbox copy · saved in this browser" : "Local demo · saved in this browser";
+  if (S) { const a = document.getElementById("asOf"); if (document.activeElement !== a) a.value = S.settings.as_of; }
+  document.documentElement.style.setProperty("--top-h", document.getElementById("top").offsetHeight + "px");
+}
+function renderView() {
+  const main = document.getElementById("main");
+  if (!S) return;
+  const views = { command: vCommand, pipeline: vPipeline, payments: vPayments, bets: vBets, tasks: vTasks, campus: vCampus, model: vModel, history: vHistory };
+  const keep = document.activeElement && main.contains(document.activeElement) && document.activeElement.id ? document.activeElement.id : null;
+  const caret = keep && document.activeElement.selectionStart;
+  main.innerHTML = dataBanner() + views[ui.tab]();
+  if (ui.tab === "command") wireCashChart();
+  if (ui.tab === "history") loadHistory().then(() => { if (ui.tab === "history") { const h = document.getElementById("histBody"); if (h) h.innerHTML = vHistoryBody(); } });
+  if (keep) { const el = document.getElementById(keep); if (el) { el.focus(); try { if (caret != null) el.setSelectionRange(caret, caret); } catch (e) {} } }
+}
+function dataBanner() {
+  const parts = [`<span><b>Simulated operating data</b> for NEXUS Delhi NCR: every company is fictional. Day ${M.day} of the 60-day window, ${M.days_remaining} days to opening (${dshort(S.settings.opening_at)}).</span>`];
+  if (Store.mode === "sandbox") parts.push(`<span class="muted">You are editing a private sandbox copy. <button class="btn sm" data-act="reset-sandbox" type="button">Reset sandbox</button></span>`);
+  return `<div class="banner ${Store.mode === "sandbox" ? "warn" : ""}">${parts.join("")}</div>`;
+}
+
+// ---------------- COMMAND ----------------
+function diagnostics() {
+  const out = [];
+  const gap = M.forecast_gap_to_base;
+  if (gap > 0) out.push({ sev: "crit", title: `Forecast is ${money(gap)} short of the ₹28.42L base`, body: `Cleared ${money(M.cash)} + expected ${money(M.expected_remaining)} = ${money(M.forecast)}. Needs ${money(M.required_per_day_base)}/day of new cleared cash for ${M.days_remaining} days.`, task: { title: "Close forecast gap of " + money(gap) + " to base", owner: S.settings.team[0], priority: "high" } });
+  else out.push({ sev: "good", title: `Forecast clears the base by ${money(-gap)}`, body: `Stretch gap is ${money(M.forecast_gap_to_stretch)}.` });
+  const risk = E.rankUnpaidInvoices(S, 3);
+  const od = M.invoices.filter((i) => i.status === "overdue");
+  if (od.length) out.push({ sev: "crit", title: `${od.length} overdue invoices hold ${money(M.overdue)}`, body: "Highest risk: " + risk.map((r) => `${r.invoice_id} ${r.company} (${money(r.outstanding)}, risk ${r.risk})`).join("; "), task: { title: `Chase overdue invoice ${risk[0].invoice_id} (${risk[0].company})`, owner: S.settings.team[7], priority: "high", deal_id: risk[0].deal_id, campaign_id: "B2" } });
+  const cf = M.on_time_by_terms.cash_first, st = M.on_time_by_terms.standard;
+  if (cf.rate != null && st.rate != null && cf.rate - st.rate > 0.2) out.push({ sev: "warn", title: `Cash-first terms collect ${pct(cf.rate)} on time vs ${pct(st.rate)} on standard terms`, body: `Sample: ${cf.invoices_due} vs ${st.invoices_due} invoices due. Small sample, directional only. Move remaining negotiations to advance-on-signature.`, task: { title: "Move all negotiation-stage deals to cash-first terms", owner: S.settings.team[0], priority: "high", campaign_id: "B2" } });
+  for (const c of M.campaigns) {
+    if (c.status === "stopped") continue;
+    if (c.gate.verdict === "pivot_stop") out.push({ sev: "crit", title: `${c.id} ${c.name}: stop rule hit`, body: `${c.gate.label}. Current ${fmtGate(c.gate)}. ${c.gate.note || ""}`, task: { title: `Decide pivot/stop for ${c.name}`, owner: S.settings.team[0], priority: "high", campaign_id: c.id } });
+    else if (c.gate.verdict === "hold" && c.id !== "B0") out.push({ sev: "warn", title: `${c.id} ${c.name}: below scale gate`, body: `${c.gate.label}. Current ${fmtGate(c.gate)}. ${c.gate.note || ""}` });
+  }
+  if (M.excluded_late_count) out.push({ sev: "info", title: `${money(M.excluded_late_value)} of pipeline cannot close before opening`, body: `${M.excluded_late_count} open deals have expected close after ${dshort(S.settings.opening_at)} and are excluded from the forecast. Move effort to short-cycle deals.` });
+  const unInv = M.deals.filter((d) => d.uninvoiced > 0);
+  if (unInv.length) out.push({ sev: "warn", title: `${money(unInv.reduce((a, d) => a + d.uninvoiced, 0))} of signed value is not invoiced`, body: unInv.slice(0, 4).map((d) => `${d.id} ${d.company}`).join(", "), task: { title: "Issue invoices for all signed, uninvoiced value", owner: S.settings.team[7], priority: "high", campaign_id: "B2" } });
+  if (M.tasks_overdue) out.push({ sev: "warn", title: `${M.tasks_overdue} open tasks are past due`, body: "See the Tasks tab." });
+  return out;
+}
+function fmtGate(g) {
+  if (g.value == null) return "N/A (no data yet)";
+  const v = g.metric === "win_rate" || g.metric === "on_time_collection" ? pct(g.value) : String(g.value);
+  return `${v}${g.sample != null ? ` (n=${g.sample})` : ""}`;
+}
+function vCommand() {
+  const s = S.settings;
+  const cashPct = M.cash / M.stretch_target, basePct = M.base_target / M.stretch_target;
+  const alerts = diagnostics();
+  ui.alertTasks = alerts.map((a) => a.task || null);
+  return `
+  <section class="kpis">
+    <div class="kpi hero"><div class="eyebrow">Cleared cash · North Star</div><div class="v">${money(M.cash)}</div>
+      <div class="s">${pct(M.cash / M.base_target)} of base · gap ${money(M.gap_to_base)}</div>
+      <div class="meter" title="Cash vs stretch; marker = base"><span style="width:${Math.min(100, cashPct * 100)}%"></span><i class="mark" style="left:${basePct * 100}%"></i></div>
+      <div class="s">Net of refunds ${money(M.refunds)}, ex-GST, pre-opening only</div></div>
+    <div class="kpi"><div class="eyebrow">Forecast by opening</div><div class="v">${money(M.forecast)}</div>
+      <div class="s">${M.forecast_gap_to_base > 0 ? `<span class="pill p-crit">${money(M.forecast_gap_to_base)} short of base</span>` : `<span class="pill p-good">Clears base</span>`}</div>
+      <div class="s">Cash + Σ remaining × P(win) × P(on time)</div></div>
+    <div class="kpi"><div class="eyebrow">Signed value</div><div class="v">${money(M.signed_value)}</div>
+      <div class="s">${M.signed_count} deals · outstanding ${money(M.outstanding_signed)}</div>
+      <div class="s">${M.overdue > 0 ? `<span class="pill p-crit">${money(M.overdue)} overdue</span>` : `<span class="pill p-good">Nothing overdue</span>`}</div></div>
+    <div class="kpi"><div class="eyebrow">Clock</div><div class="v">${M.days_remaining} days</div>
+      <div class="s">Day ${M.day} of 60 · opening ${dshort(s.opening_at)}</div>
+      <div class="s">Base needs ${money(M.required_per_day_base)}/day</div></div>
+    <div class="kpi"><div class="eyebrow">Campaign spend</div><div class="v">${money(M.spend)}</div>
+      <div class="s">of ${money(M.budget)} budget + ₹15,000 reserve</div>
+      <div class="meter"><span style="width:${Math.min(100, (M.spend / Math.max(1, M.budget)) * 100)}%"></span></div></div>
+  </section>
+  <section class="grid2">
+    <div style="display:grid;gap:16px;align-content:start;min-width:0">
+    <div class="panel"><div class="panel-head"><h2>Cleared cash vs targets</h2><span class="muted">Cumulative pre-event receipts by day; dashed = forecast to opening</span></div>
+      <div class="chart" id="cashChart">${cashChartSvg()}</div></div>
+    <div class="panel"><div class="panel-head"><h2>Sponsor funnel</h2><span class="muted">Deals that ever reached each stage</span></div>
+      ${funnelHtml(M.funnel)}
+      <p class="small muted" style="margin-top:10px">Win rate on matured proposals: <b class="mono">${pct(M.win.rate)}</b> (${M.win.won} won of ${M.win.matured}). Open pipeline ${money(M.open_pipeline_value)} across ${M.open_pipeline_count} deals, of which ${money(M.excluded_late_value)} cannot close before opening.</p></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Needs attention</h2><span class="muted">Rules over live records</span></div>
+      <div class="alerts">${alerts.map((a, i) => `<div class="alert ${a.sev}"><span class="bar"></span><div><b>${esc(a.title)}</b><div class="small muted">${esc(a.body)}</div></div>${a.task ? `<button class="btn sm" data-act="alert-task" data-i="${i}" type="button">Create task</button>` : "<span></span>"}</div>`).join("")}</div></div>
+  </section>
+  <section>
+    <div class="panel"><div class="panel-head"><h2>Five ranked bets</h2><span class="muted">Gate verdicts computed from records</span><button class="btn sm spacer" data-goto="bets" type="button">Manage bets</button></div>
+      <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Bet</th><th>Gate</th><th>KPI now</th><th class="n">Cash</th><th class="n">Forecast</th><th class="n">Target</th></tr></thead><tbody>
+      ${M.campaigns.slice().sort((a, b) => a.rank - b.rank).map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.name)}${c.kind === "collection" ? ' <span class="tag">collection overlay</span>' : ""}</td><td>${c.status === "stopped" ? '<span class="pill p-mute">Stopped</span>' : verdictPill(c.gate.verdict)}</td><td class="mono small">${esc(fmtGate(c.gate))}</td><td class="n">${money(c.cash)}</td><td class="n">${money(c.forecast)}</td><td class="n">${money(c.target_cash)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted" style="margin-top:8px">Cash-first (B2) is measured on invoices across all bets, so its cash overlaps the others and is not additive.</p></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>By sponsor segment</h2><span class="muted">Actual and expected pre-event cash</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Segment</th><th class="n">Deals</th><th class="n">Signed</th><th class="n">Signed value</th><th class="n">Cleared cash</th><th class="n">Expected remaining</th><th class="n">Base plan cash</th></tr></thead><tbody>
+    ${M.segments.map((g) => { const plan = E.planModel(S.settings.model_base.filter((r) => r.segment === g.segment)).total.cash; return `<tr><td>${esc(SEG_LABEL[g.segment] || g.segment)}</td><td class="n">${g.deals}</td><td class="n">${g.signed}</td><td class="n">${money(g.signed_value)}</td><td class="n">${money(g.cash)}</td><td class="n">${money(g.expected_remaining)}</td><td class="n">${money(plan)}</td></tr>`; }).join("")}
+    </tbody></table></div></section>`;
+}
+function funnelHtml(f) {
+  const max = Math.max(1, f[0].n);
+  return `<div class="funnel">${f.map((s) => `<div class="frow" title="${esc(s.label)}: ${s.n}${s.conv != null ? ", " + pct(s.conv, 1) + " of previous stage" : ""}"><span>${esc(s.label)}</span><div class="fbar"><span style="width:${(s.n / max) * 100}%">${s.n}</span></div><span class="fconv">${s.conv == null ? "" : pct(s.conv, 1)}</span></div>`).join("")}</div>`;
+}
+function cashChartSvg() {
+  const s = S.settings, ser = E.cashSeries(S);
+  const W = 640, H = 250, P = { l: 46, r: 104, t: 14, b: 26 };
+  const openDay = dayOf(s.opening_at), asDay = ser.length;
+  const ymax = Math.max(M.stretch_target, M.forecast, ...ser.map((x) => x.cash)) * 1.08;
+  const step = ymax > 4000000 ? 1000000 : 500000;
+  const X = (d) => P.l + ((d - 1) / (openDay - 1)) * (W - P.l - P.r), Y = (v) => H - P.b - (v / ymax) * (H - P.t - P.b);
+  let g = "";
+  for (let v = 0; v <= ymax; v += step) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${P.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v === 0 ? "0" : "₹" + v / 100000 + "L"}</text>`;
+  for (const d of [1, 15, 30, 45, 60]) if (d <= openDay) g += `<text x="${X(d)}" y="${H - 8}" text-anchor="middle">Day ${d}</text>`;
+  const ref = (v, label) => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--muted)" stroke-dasharray="2 4" stroke-width="1.2"/><text x="${W - P.r + 6}" y="${Y(v) + 4}">${label}</text>`;
+  const line = ser.map((p, i) => `${i ? "L" : "M"}${X(p.day).toFixed(1)},${Y(p.cash).toFixed(1)}`).join("");
+  const area = line + `L${X(asDay)},${Y(0)}L${X(1)},${Y(0)}Z`;
+  const last = ser[ser.length - 1] || { day: 1, cash: 0 };
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative cleared cash ${money(M.cash)} by day ${asDay}, forecast ${money(M.forecast)} at opening, base ${money(M.base_target)}">
+    ${g}${ref(M.base_target, "Base " + money(M.base_target))}${ref(M.stretch_target, "Stretch " + money(M.stretch_target))}
+    <line x1="${X(asDay)}" x2="${X(asDay)}" y1="${P.t}" y2="${H - P.b}" stroke="var(--line)"/>
+    <path d="${area}" fill="var(--accent)" fill-opacity=".12"/>
+    <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M${X(last.day)},${Y(last.cash)}L${X(openDay)},${Y(M.forecast)}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="${X(last.day)}" cy="${Y(last.cash)}" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+    <circle cx="${X(openDay)}" cy="${Y(M.forecast)}" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="${X(openDay) + 8}" y="${Y(M.forecast) + 4}" style="fill:var(--ink);font-weight:600">${money(M.forecast)}</text>
+    <line id="cashCross" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/>
+    <rect id="cashHit" x="${P.l}" y="${P.t}" width="${W - P.l - P.r}" height="${H - P.t - P.b}" fill="transparent" data-w="${W}" data-pl="${P.l}" data-pr="${P.r}" data-open="${openDay}"/>
+  </svg><div class="tip" id="cashTip" hidden></div>`;
+}
+function wireCashChart() {
+  const hit = document.getElementById("cashHit"); if (!hit) return;
+  const svg = hit.ownerSVGElement, tip = document.getElementById("cashTip"), cross = document.getElementById("cashCross");
+  const ser = E.cashSeries(S); const W = +hit.dataset.w, pl = +hit.dataset.pl, pr = +hit.dataset.pr, openDay = +hit.dataset.open;
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect(); const x = ((ev.clientX - r.left) / r.width) * W;
+    const d = Math.max(1, Math.min(openDay, Math.round(1 + ((x - pl) / (W - pl - pr)) * (openDay - 1))));
+    const p = ser[d - 1]; const X = pl + ((d - 1) / (openDay - 1)) * (W - pl - pr);
+    cross.setAttribute("x1", X); cross.setAttribute("x2", X); cross.setAttribute("visibility", "visible");
+    tip.hidden = false; tip.style.left = (X / W) * r.width + "px"; tip.style.top = "24px";
+    tip.textContent = p ? `Day ${d}: ${money(p.cash)} cleared` : `Day ${d}: not yet (forecast ${money(M.forecast)} by opening)`;
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+}
+
+// ---------------- PIPELINE ----------------
+function vPipeline() {
+  const q = ui.q.toLowerCase();
+  const rows = M.deals.filter((d) => (!q || (d.company + " " + d.id + " " + d.next_action).toLowerCase().includes(q)) && (!ui.fCamp || d.campaign_id === ui.fCamp) && (!ui.fStage || d.stage === ui.fStage) && (!ui.fOwner || d.owner === ui.fOwner) && (!ui.fSeg || d.segment === ui.fSeg))
+    .sort((a, b) => b.expected_remaining - a.expected_remaining || E.STAGES.indexOf(b.stage) - E.STAGES.indexOf(a.stage));
+  const sum = (k) => rows.reduce((a, d) => a + d[k], 0);
+  const opt = (arr, v) => arr.map(([k, l]) => `<option value="${esc(k)}" ${v === k ? "selected" : ""}>${esc(l)}</option>`).join("");
+  return `<section class="panel">
+    <div class="panel-head"><h2>Sponsor pipeline</h2><span class="muted">${rows.length} of ${M.deals.length} deals · click a row to edit · stage changes are logged and drive the funnel</span><button class="btn primary spacer" data-act="new-deal" type="button">New deal</button></div>
+    <div class="toolbar" style="margin-bottom:10px">
+      <input type="search" id="pq" placeholder="Search company, deal ID or next action" value="${esc(ui.q)}" aria-label="Search deals">
+      <select id="pCamp" aria-label="Filter by bet"><option value="">All bets</option>${opt(S.campaigns.map((c) => [c.id, c.id + " " + c.name]), ui.fCamp)}</select>
+      <select id="pStage" aria-label="Filter by stage"><option value="">All stages</option>${opt([...E.STAGES, "lost"].map((s) => [s, E.STAGE_LABEL[s]]), ui.fStage)}</select>
+      <select id="pSeg" aria-label="Filter by segment"><option value="">All segments</option>${opt(Object.entries(SEG_LABEL), ui.fSeg)}</select>
+      <select id="pOwner" aria-label="Filter by owner"><option value="">All owners</option>${opt(S.settings.team.map((t) => [t, t]), ui.fOwner)}</select>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Deal</th><th>Company</th><th>Bet</th><th>Stage</th><th class="n">Amount</th><th class="n">P(win)</th><th class="n">Paid</th><th class="n">Expected pre-event</th><th>Close</th><th>Owner</th><th>Next action</th></tr></thead><tbody>
+    ${rows.map((d) => `<tr class="click" data-deal="${esc(d.id)}"><td class="mono small">${esc(d.id)}</td><td><b>${esc(d.company)}</b><div class="small muted">${esc(d.persona)} · ${esc(d.cluster)}</div></td><td class="mono small">${esc(d.campaign_id)}</td><td><span class="stage ${esc(d.stage)}">${esc(E.STAGE_LABEL[d.stage] || d.stage)}</span></td><td class="n">${money(d.amount)}</td><td class="n">${d.stage === "signed" ? "won" : pct(d.p_win)}</td><td class="n">${d.paid ? money(d.paid) : "—"}</td><td class="n">${d.fits_deadline ? money(d.expected_remaining) : '<span class="pill p-mute" title="Expected close is after opening">after opening</span>'}</td><td class="small">${dshort(d.expected_close)}</td><td class="small">${esc((d.owner || "").split(" (")[0])}</td><td class="small">${esc(d.next_action || "")}${d.next_action_due ? ` <span class="muted">· ${dshort(d.next_action_due)}</span>` : ""}</td></tr>`).join("") || `<tr><td colspan="11" class="empty">No deals match these filters.</td></tr>`}
+    </tbody><tfoot><tr><td colspan="4">Filtered total</td><td class="n">${money(sum("amount"))}</td><td></td><td class="n">${money(sum("paid"))}</td><td class="n">${money(sum("expected_remaining"))}</td><td colspan="3"></td></tr></tfoot></table></div></section>`;
+}
+function dealDrawer(id) {
+  const d = id ? S.deals.find((x) => x.id === id) : null;
+  const ed = d ? M.deals.find((x) => x.id === id) : null;
+  const v = d || { id: "", company: "", segment: "finance", cluster: "New Delhi", campaign_id: "B1", owner: S.settings.team[1], stage: "prospect", amount: 100000, probability: 0.1, p_timely: 0.8, expected_close: isoAt(S.settings.as_of), effort_hours: 3, next_action: "", next_action_due: isoAt(S.settings.as_of) };
+  const sel = (name, opts, cur) => `<select id="f-${name}" name="${name}">${opts.map(([k, l]) => `<option value="${esc(k)}" ${String(cur) === String(k) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  const invs = d ? M.invoices.filter((i) => i.deal_id === d.id) : [];
+  const rcs = d ? E.dedupeReceipts(S.receipts).filter((r) => r.deal_id === d.id) : [];
+  openDrawer(d ? `${d.id} · ${d.company}` : "New deal", `
+    <form class="form" id="dealForm">
+      <div class="field full"><label for="f-company">Company</label><input id="f-company" name="company" required value="${esc(v.company)}"></div>
+      <div class="field"><label for="f-segment">Segment</label>${sel("segment", Object.entries(SEG_LABEL), v.segment)}</div>
+      <div class="field"><label for="f-cluster">Cluster</label>${sel("cluster", [["New Delhi", "New Delhi"], ["Gurugram", "Gurugram"], ["Noida", "Noida / Greater Noida"]], v.cluster)}</div>
+      <div class="field"><label for="f-campaign_id">Bet</label>${sel("campaign_id", S.campaigns.filter((c) => c.kind !== "collection").map((c) => [c.id, c.id + " " + c.name]), v.campaign_id)}</div>
+      <div class="field"><label for="f-owner">Owner</label>${sel("owner", S.settings.team.map((t) => [t, t]), v.owner)}</div>
+      <div class="field"><label for="f-stage">Stage</label>${sel("stage", [...E.STAGES, "lost"].map((s) => [s, E.STAGE_LABEL[s]]), v.stage)}</div>
+      <div class="field"><label for="f-amount">Contract value, ex-GST (₹)</label><input id="f-amount" name="amount" type="number" min="0" step="1000" value="${esc(v.amount)}"></div>
+      <div class="field"><label for="f-probability">P(win) 0–1 (open deals)</label><input id="f-probability" name="probability" type="number" min="0" max="1" step="0.01" value="${esc(v.probability)}"></div>
+      <div class="field"><label for="f-p_timely">P(pays before opening | win)</label><input id="f-p_timely" name="p_timely" type="number" min="0" max="1" step="0.01" value="${esc(v.p_timely)}"></div>
+      <div class="field"><label for="f-expected_close">Expected close</label><input id="f-expected_close" name="expected_close" type="date" value="${esc(ymd(v.expected_close))}"></div>
+      <div class="field"><label for="f-effort_hours">Remaining effort (hours)</label><input id="f-effort_hours" name="effort_hours" type="number" min="0" step="0.5" value="${esc(v.effort_hours)}"></div>
+      <div class="field full"><label for="f-next_action">Next action</label><input id="f-next_action" name="next_action" value="${esc(v.next_action || "")}"></div>
+      <div class="field"><label for="f-next_action_due">Next action due</label><input id="f-next_action_due" name="next_action_due" type="date" value="${esc(ymd(v.next_action_due))}"></div>
+      <div class="errors full" id="dealErr"></div>
+    </form>
+    ${ed ? `<div class="panel" style="padding:12px"><div class="stats">
+      <div class="stat"><div class="k">Paid (pre-event)</div><div class="v">${money(ed.paid)}</div></div>
+      <div class="stat"><div class="k">Remaining</div><div class="v">${money(ed.remaining)}</div></div>
+      <div class="stat"><div class="k">Expected pre-event</div><div class="v">${money(ed.expected_remaining)}</div></div>
+      <div class="stat"><div class="k">Expected per hour</div><div class="v">${money(ed.expected_per_hour)}</div></div></div>
+      ${ed.fits_deadline ? "" : '<p class="small" style="margin-top:8px"><span class="pill p-warn">Excluded</span> Expected close is after opening, so this deal adds nothing to pre-event cash.</p>'}</div>` : ""}
+    ${d ? `<div><h3>Stage history</h3><div class="small muted" style="margin-top:4px">${(d.stage_history || []).map((h) => `${esc(E.STAGE_LABEL[h.stage] || h.stage)} ${dshort(h.at)}`).join(" → ") || "—"}</div></div>
+    <div><h3>Invoices and receipts</h3><div class="tbl-wrap"><table><tbody>
+      ${invs.map((i) => `<tr><td class="mono small">${esc(i.id)}</td><td class="small">due ${dshort(i.due_date)} · ${esc(i.terms)}</td><td class="n">${money(i.amount)}</td><td>${invPill(i)}</td></tr>`).join("") || '<tr><td class="muted small">No invoices yet.</td></tr>'}
+      ${rcs.map((r) => `<tr><td class="mono small">${esc(r.id)}</td><td class="small">${esc(r.type)} · ${dshort(r.cleared_at)}</td><td class="n">${money((r.type === "refund" ? -1 : 1) * r.amount)}</td><td></td></tr>`).join("")}
+    </tbody></table></div>${d.stage === "signed" ? `<button class="btn sm" data-act="new-invoice" data-deal="${esc(d.id)}" type="button" style="margin-top:8px">Add invoice</button>` : ""}</div>` : ""}`,
+    `<button class="btn" data-act="close-drawer" type="button">Cancel</button><button class="btn primary" data-act="save-deal" data-id="${esc(d ? d.id : "")}" type="button">${d ? "Save changes" : "Create deal"}</button>`);
+}
+async function saveDeal(id) {
+  const f = document.getElementById("dealForm"); const fd = Object.fromEntries(new FormData(f));
+  const errs = [];
+  if (!fd.company.trim()) errs.push("Company is required.");
+  const amount = Number(fd.amount), p = Number(fd.probability), pt = Number(fd.p_timely);
+  if (!(amount >= 0)) errs.push("Contract value must be zero or more.");
+  if (!(p >= 0 && p <= 1) || !(pt >= 0 && pt <= 1)) errs.push("Probabilities must be between 0 and 1.");
+  if (!fd.expected_close) errs.push("Expected close date is required.");
+  if (errs.length) { document.getElementById("dealErr").innerHTML = errs.map(esc).join("<br>"); return; }
+  const old = id ? S.deals.find((x) => x.id === id) : null;
+  const d = Object.assign({}, old || { id: newId("deals"), created_at: nowIso(), stage_history: [], simulated: true }, {
+    company: fd.company.trim(), segment: fd.segment, persona: SEG_LABEL[fd.segment], cluster: fd.cluster, campaign_id: fd.campaign_id,
+    owner: fd.owner, amount: Math.round(amount), probability: p, p_timely: pt, expected_close: isoAt(fd.expected_close, "18:00"),
+    effort_hours: Number(fd.effort_hours) || 0, next_action: fd.next_action, next_action_due: fd.next_action_due ? isoAt(fd.next_action_due, "17:00") : null,
+  });
+  if (!old || old.stage !== fd.stage) {
+    if (fd.stage === "lost") d.lost_from = old ? old.stage : "prospect";
+    d.stage = fd.stage; d.stage_history = (d.stage_history || []).concat([{ stage: fd.stage, at: nowIso() }]);
+  }
+  if (await Store.put("deals", d)) { closeDrawer(); toast(`${d.id} saved. Funnel and forecast updated.`); }
+}
+
+// ---------------- PAYMENTS ----------------
+function invPill(i) { return `<span class="pill ${i.status === "paid" ? "p-good" : i.status === "overdue" ? "p-crit" : i.status === "partial" ? "p-warn" : "p-info"}">${esc(i.status)}${i.days_overdue ? " " + i.days_overdue + "d" : ""}</span>`; }
+function vPayments() {
+  const risk = E.rankUnpaidInvoices(S, 12);
+  const open = M.invoices.filter((i) => i.outstanding > 0);
+  const rc = E.classifyReceipts(S);
+  const cls = (r) => rc.post.includes(r) ? '<span class="pill p-warn">post-event</span>' : rc.future.includes(r) ? '<span class="pill p-info">future-dated</span>' : rc.undated.includes(r) ? '<span class="pill p-crit">no date</span>' : "";
+  const allR = E.dedupeReceipts(S.receipts).slice().sort((a, b) => Date.parse(b.cleared_at || 0) - Date.parse(a.cleared_at || 0));
+  const dealName = (id) => (S.deals.find((d) => d.id === id) || {}).company || id;
+  const cf = M.on_time_by_terms.cash_first, st = M.on_time_by_terms.standard;
+  const sugId = "RCPT-" + String(allR.length + 1).padStart(4, "0") + "-" + Date.now().toString(36).slice(-3).toUpperCase();
+  return `<section class="kpis">
+    <div class="kpi hero"><div class="eyebrow">Cleared cash</div><div class="v">${money(M.cash)}</div><div class="s">Refunds netted: ${money(M.refunds)}</div></div>
+    <div class="kpi"><div class="eyebrow">Outstanding on signed</div><div class="v">${money(M.outstanding_signed)}</div><div class="s">${open.length} invoices open</div></div>
+    <div class="kpi"><div class="eyebrow">Overdue</div><div class="v">${money(M.overdue)}</div><div class="s">${M.invoices.filter((i) => i.status === "overdue").length} invoices</div></div>
+    <div class="kpi"><div class="eyebrow">On-time collection</div><div class="v">${pct(M.on_time_collection.rate)}</div><div class="s">Cash-first ${pct(cf.rate)} (n=${cf.invoices_due}) · standard ${pct(st.rate)} (n=${st.invoices_due})</div></div>
+    <div class="kpi"><div class="eyebrow">Tracked separately</div><div class="v">${money(M.post_event_cash)}</div><div class="s">Post-event cash · not in North Star</div></div>
+  </section>
+  <section class="grid2 even">
+    <div class="panel"><div class="panel-head"><h2>Record a cleared receipt</h2><span class="muted">Reference IDs are unique; a repeat is never counted twice</span></div>
+      <form class="form" id="rcptForm">
+        <div class="field full"><label for="r-invoice">Invoice</label><select id="r-invoice" name="invoice_id">${open.map((i) => `<option value="${esc(i.id)}">${esc(i.id)} · ${esc(i.company)} · ${money(i.outstanding)} outstanding · due ${dshort(i.due_date)}</option>`).join("")}<option value="">No invoice (pick a deal)</option></select></div>
+        <div class="field full" id="r-deal-wrap" hidden><label for="r-deal">Deal</label><select id="r-deal" name="deal_id">${S.deals.filter((d) => d.stage === "signed").map((d) => `<option value="${esc(d.id)}">${esc(d.id)} · ${esc(d.company)}</option>`).join("")}</select></div>
+        <div class="field"><label for="r-id">Bank reference / receipt ID</label><input id="r-id" name="id" value="${esc(sugId)}"></div>
+        <div class="field"><label for="r-amount">Amount (₹)</label><input id="r-amount" name="amount" type="number" min="1" step="1" value="${open[0] ? Math.round(open[0].outstanding) : ""}"></div>
+        <div class="field"><label for="r-date">Cleared on</label><input id="r-date" name="cleared_at" type="date" value="${esc(S.settings.as_of)}"></div>
+        <div class="field"><label for="r-type">Type</label><select id="r-type" name="type"><option value="receipt">Receipt</option><option value="refund">Refund</option></select></div>
+        <div class="field"><label for="r-mode">Mode</label><select id="r-mode" name="mode"><option>NEFT</option><option>RTGS</option><option>UPI</option><option>Cheque</option></select></div>
+        <div class="errors full" id="rcptErr"></div>
+        <div class="full"><button class="btn primary" data-act="save-receipt" type="button">Record receipt</button></div>
+      </form></div>
+    <div class="panel"><div class="panel-head"><h2>Unpaid invoices by risk</h2><span class="muted">Score = days overdue + low P(on time) + segment cycle + due after opening</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th>Company</th><th class="n">Outstanding</th><th>Due</th><th class="n">Risk</th></tr></thead><tbody>
+      ${risk.map((r) => `<tr title="${esc(Object.entries(r.risk_parts).map(([k, v]) => k + " " + v).join(", "))}"><td class="mono small">${esc(r.invoice_id)}</td><td>${esc(r.company)}<div class="small muted">${esc(r.terms)} · ${esc(SEG_LABEL[r.segment] || r.segment)}</div></td><td class="n">${money(r.outstanding)}</td><td class="small">${dshort(r.due_date)}${r.days_overdue ? ` <span class="pill p-crit">${r.days_overdue}d late</span>` : ""}</td><td class="n"><b>${r.risk}</b></td></tr>`).join("") || '<tr><td class="empty" colspan="5">Every invoice is paid.</td></tr>'}
+      </tbody></table></div></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>Invoices</h2><span class="muted">${M.invoices.length} issued</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Invoice</th><th>Deal</th><th>Terms</th><th>Due</th><th class="n">Amount</th><th class="n">Paid</th><th class="n">Outstanding</th><th>Status</th></tr></thead><tbody>
+    ${M.invoices.slice().sort((a, b) => b.days_overdue - a.days_overdue || b.outstanding - a.outstanding).map((i) => `<tr class="click" data-deal="${esc(i.deal_id)}"><td class="mono small">${esc(i.id)}</td><td>${esc(i.company)} <span class="muted small mono">${esc(i.deal_id)}</span></td><td class="small">${esc(i.terms)}</td><td class="small">${dshort(i.due_date)}</td><td class="n">${money(i.amount)}</td><td class="n">${money(i.paid)}</td><td class="n">${money(i.outstanding)}</td><td>${invPill(i)}</td></tr>`).join("")}
+    </tbody></table></div></section>
+  <section class="panel"><div class="panel-head"><h2>Receipt ledger</h2><span class="muted">${allR.length} unique references${S.receipts.length > allR.length ? ` · ${S.receipts.length - allR.length} duplicate rows ignored` : ""}</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Reference</th><th>Cleared</th><th>Deal</th><th>Invoice</th><th>Type</th><th class="n">Amount</th><th></th></tr></thead><tbody>
+    ${allR.map((r) => `<tr><td class="mono small">${esc(r.id)}</td><td class="small">${dshort(r.cleared_at)}</td><td>${esc(dealName(r.deal_id))}</td><td class="mono small">${esc(r.invoice_id || "—")}</td><td class="small">${esc(r.type)} · ${esc(r.mode || "")}</td><td class="n">${money((r.type === "refund" ? -1 : 1) * r.amount)}</td><td>${cls(r)}</td></tr>`).join("")}
+    </tbody></table></div></section>`;
+}
+async function saveReceipt() {
+  const fd = Object.fromEntries(new FormData(document.getElementById("rcptForm")));
+  const inv = fd.invoice_id ? S.invoices.find((i) => i.id === fd.invoice_id) : null;
+  const r = { id: (fd.id || "").trim(), invoice_id: fd.invoice_id || null, deal_id: inv ? inv.deal_id : fd.deal_id, amount: Math.round(Number(fd.amount)), cleared_at: isoAt(fd.cleared_at, "15:00"), type: fd.type, mode: fd.mode, recorded_at: new Date().toISOString() };
+  const errs = E.validateReceipt(r, S);
+  if (errs.length) { document.getElementById("rcptErr").innerHTML = errs.map(esc).join("<br>"); return; }
+  const before = M;
+  if (await Store.put("receipts", r)) {
+    const after = E.computeMetrics(S.receipts.some((x) => x.id === r.id) ? S : Object.assign({}, S, { receipts: S.receipts.concat([r]) }));
+    toast(`${r.id} recorded. Cash ${money(before.cash)} → ${money(after.cash)}; forecast ${money(before.forecast)} → ${money(after.forecast)}.`);
+  }
+}
+function invoiceDrawer(dealId) {
+  const d = M.deals.find((x) => x.id === dealId);
+  openDrawer(`New invoice · ${d.company}`, `<form class="form" id="invForm">
+    <div class="field"><label for="i-amount">Amount (₹)</label><input id="i-amount" name="amount" type="number" min="1" value="${Math.round(Math.max(d.amount - d.invoiced, 0))}"></div>
+    <div class="field"><label for="i-due">Due date</label><input id="i-due" name="due_date" type="date" value="${esc(S.settings.as_of)}"></div>
+    <div class="field"><label for="i-terms">Terms</label><select id="i-terms" name="terms"><option value="cash_first">Cash-first (advance)</option><option value="standard">Standard</option></select></div>
+    <div class="errors full" id="invErr"></div></form><p class="small muted">Uninvoiced signed value on this deal: ${money(Math.max(0, d.amount - d.invoiced))}.</p>`,
+    `<button class="btn" data-act="close-drawer" type="button">Cancel</button><button class="btn primary" data-act="save-invoice" data-deal="${esc(dealId)}" type="button">Create invoice</button>`);
+}
+async function saveInvoice(dealId) {
+  const fd = Object.fromEntries(new FormData(document.getElementById("invForm")));
+  const d = M.deals.find((x) => x.id === dealId);
+  if (!(Number(fd.amount) > 0) || !fd.due_date) { document.getElementById("invErr").textContent = "Amount and due date are required."; return; }
+  if (Number(fd.amount) > d.amount - d.invoiced + 0.5) { document.getElementById("invErr").textContent = `Amount exceeds uninvoiced value ${money(d.amount - d.invoiced)}.`; return; }
+  const inv = { id: newId("invoices"), deal_id: dealId, amount: Math.round(Number(fd.amount)), due_date: fd.due_date, terms: fd.terms, issued_at: nowIso(), installment: S.invoices.filter((i) => i.deal_id === dealId).length + 1 };
+  if (await Store.put("invoices", inv)) { closeDrawer(); toast(`${inv.id} issued for ${money(inv.amount)}.`); }
+}
+
+// ---------------- BETS ----------------
+function vBets() {
+  const list = M.campaigns.slice().sort((a, b) => a.rank - b.rank);
+  return `<section class="panel"><div class="panel-head"><h2>Five ranked bets</h2><span class="muted">ICE = impact × confidence × ease ÷ 10. Edits save immediately and recompute every metric.</span></div>
+    <p class="small muted">Deprioritised on purpose: paid celebrity bookings, mass cold email (see B0 control), roadshows before written campus permission, late PSU procurement that cannot pay before opening, and film-studio dependence.</p></section>
+  <section class="bets">${list.map((c) => {
+    const dec = S.decisions.filter((x) => x.campaign_id === c.id).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    const ice = c.ice || [0, 0, 0];
+    return `<article class="panel bet">
+      <div class="bet-head"><span class="rank">${esc(c.id)}</span><h2>${esc(c.name)}</h2><span class="pill ${STATUS_PILL[c.status] || "p-mute"}">${esc(c.status)}</span>${c.status === "stopped" ? "" : verdictPill(c.gate.verdict)}<span class="tag">ICE ${ice.join("×")}/10 = ${(ice[0] * ice[1] * ice[2] / 10).toFixed(1)}</span></div>
+      <p class="small">${esc(c.hypothesis)}</p>
+      <div class="stats">
+        <div class="stat"><div class="k">Gate (${esc(c.kpi)})</div><div class="v">${esc(fmtGate(c.gate))}</div></div>
+        <div class="stat"><div class="k">Cleared cash</div><div class="v">${money(c.cash)}</div></div>
+        <div class="stat"><div class="k">Forecast / stretch target</div><div class="v">${money(c.forecast)} / ${money(c.target_cash)}</div></div>
+        <div class="stat"><div class="k">Planned lift</div><div class="v">${money(c.lift_target)}</div></div>
+        <div class="stat"><div class="k">Spend / budget</div><div class="v">${money(c.spend)} / ${money(c.budget)}</div></div>
+        <div class="stat"><div class="k">${c.kind === "collection" ? "Invoices due" : "Deals · win rate"}</div><div class="v">${c.kind === "collection" ? (c.gate.sample ?? "—") : `${c.deals} · ${pct(c.win.rate)} (${c.win.won}/${c.win.matured})`}</div></div>
+      </div>
+      <p class="small muted">Scale / stop rule: ${esc(c.gate.label)}${c.gate.note ? " · " + esc(c.gate.note) : ""}</p>
+      <details><summary>Edit bet, log a decision (${dec.length} logged)</summary>
+        <form class="form" id="bf-${esc(c.id)}" style="margin-top:10px">
+          <div class="field"><label for="b-${esc(c.id)}-owner">Owner</label><select id="b-${esc(c.id)}-owner" name="owner">${S.settings.team.map((t) => `<option ${t === c.owner ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+          <div class="field"><label for="b-${esc(c.id)}-status">Status</label><select id="b-${esc(c.id)}-status" name="status">${["pilot", "scale", "hold", "pivot", "stopped"].map((s) => `<option ${s === c.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+          <div class="field"><label for="b-${esc(c.id)}-target">Stretch cash target (₹)</label><input id="b-${esc(c.id)}-target" name="target_cash" type="number" min="0" step="1000" value="${esc(c.target_cash)}"></div>
+          <div class="field"><label for="b-${esc(c.id)}-budget">Budget (₹)</label><input id="b-${esc(c.id)}-budget" name="budget" type="number" min="0" step="500" value="${esc(c.budget)}"></div>
+          <div class="field"><label for="b-${esc(c.id)}-spend">Spend to date (₹)</label><input id="b-${esc(c.id)}-spend" name="spend" type="number" min="0" step="500" value="${esc(c.spend)}"></div>
+          <div class="field"><label for="b-${esc(c.id)}-end">Deadline</label><input id="b-${esc(c.id)}-end" name="end" type="date" value="${esc(ymd(c.end))}"></div>
+          <div class="full"><button class="btn" data-act="save-bet" data-id="${esc(c.id)}" type="button">Save bet</button></div>
+        </form>
+        <form class="form" id="df-${esc(c.id)}" style="margin-top:14px">
+          <div class="field"><label for="d-${esc(c.id)}-decision">Decision</label><select id="d-${esc(c.id)}-decision" name="decision"><option>scale</option><option>hold</option><option>pivot</option><option>stop</option></select></div>
+          <div class="field full"><label for="d-${esc(c.id)}-reason">Evidence and reason</label><textarea id="d-${esc(c.id)}-reason" name="reason" rows="2" placeholder="e.g. 4/12 matured proposals won (33%), below 35% gate"></textarea></div>
+          <div class="full"><button class="btn" data-act="log-decision" data-id="${esc(c.id)}" type="button">Log decision</button></div>
+        </form>
+        <ul class="small" style="margin:10px 0 0;padding-left:18px">${dec.map((x) => `<li><b>${esc(x.decision)}</b> · ${dshort(x.at)} · ${esc((x.by || "").split(" (")[0])}: ${esc(x.reason)}</li>`).join("") || '<li class="muted">No decisions logged.</li>'}</ul>
+      </details></article>`; }).join("")}</section>`;
+}
+async function saveBet(id) {
+  const fd = Object.fromEntries(new FormData(document.getElementById("bf-" + id)));
+  const c = Object.assign({}, S.campaigns.find((x) => x.id === id), { owner: fd.owner, status: fd.status, target_cash: Number(fd.target_cash) || 0, budget: Number(fd.budget) || 0, spend: Number(fd.spend) || 0, end: isoAt(fd.end, "18:00") });
+  if (c.spend < 0 || c.budget < 0) return toast("Budget and spend must be zero or more.");
+  if (await Store.put("campaigns", c)) toast(`${id} saved.`);
+}
+async function logDecision(id, decision, reason, by, source) {
+  if (!reason || !reason.trim()) return toast("Add the evidence behind the decision.");
+  const x = { id: newId("decisions"), campaign_id: id, decision, reason: reason.trim(), at: nowIso(), by: by || S.settings.team[0], source: source || "manual" };
+  if (await Store.put("decisions", x)) { toast(`Decision logged for ${id}.`); return x; }
+}
+
+// ---------------- TASKS ----------------
+function vTasks() {
+  const today = S.settings.as_of;
+  const rows = S.tasks.filter((t) => (ui.taskFilter === "all" || (ui.taskFilter === "open" ? t.status !== "done" : t.status === "done")) && (!ui.taskOwner || t.owner === ui.taskOwner))
+    .sort((a, b) => (a.status === "done") - (b.status === "done") || String(a.due).localeCompare(String(b.due)));
+  return `<section class="panel"><div class="panel-head"><h2>Tasks</h2><span class="muted">${S.tasks.filter((t) => t.status !== "done").length} open · ${M.tasks_overdue} past due</span><button class="btn primary spacer" data-act="new-task" type="button">New task</button></div>
+    <div class="toolbar" style="margin-bottom:10px">
+      <select id="tFilter" aria-label="Task status"><option value="open" ${ui.taskFilter === "open" ? "selected" : ""}>Open</option><option value="done" ${ui.taskFilter === "done" ? "selected" : ""}>Done</option><option value="all" ${ui.taskFilter === "all" ? "selected" : ""}>All</option></select>
+      <select id="tOwner" aria-label="Task owner"><option value="">All owners</option>${S.settings.team.map((t) => `<option ${t === ui.taskOwner ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th></th><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Link</th></tr></thead><tbody>
+    ${rows.map((t) => { const late = t.status !== "done" && t.due < today; return `<tr><td><input type="checkbox" id="tk-${esc(t.id)}" data-act="toggle-task" data-id="${esc(t.id)}" ${t.status === "done" ? "checked" : ""} aria-label="Mark ${esc(t.title)} done"></td>
+      <td class="click" data-act="edit-task" data-id="${esc(t.id)}"><b style="${t.status === "done" ? "text-decoration:line-through;font-weight:500" : ""}">${esc(t.title)}</b> ${t.source === "ai" ? '<span class="tag">from AI analyst</span>' : ""}${t.rationale ? `<div class="small muted">${esc(t.rationale)}</div>` : ""}</td>
+      <td class="small">${esc((t.owner || "").split(" (")[0])}</td><td class="small">${dshort(t.due)} ${late ? '<span class="pill p-crit">late</span>' : ""}</td>
+      <td><span class="pill ${t.priority === "high" ? "p-crit" : t.priority === "medium" ? "p-warn" : "p-mute"}">${esc(t.priority || "—")}</span></td>
+      <td class="mono small">${esc([t.campaign_id, t.deal_id].filter(Boolean).join(" · ") || "—")}</td></tr>`; }).join("") || '<tr><td colspan="6" class="empty">No tasks here. Create one, or ask the AI analyst to propose one.</td></tr>'}
+    </tbody></table></div></section>`;
+}
+function taskDrawer(id, preset) {
+  const t = id ? S.tasks.find((x) => x.id === id) : Object.assign({ title: "", owner: S.settings.team[0], due: S.settings.as_of, priority: "medium", campaign_id: "", deal_id: "", rationale: "" }, preset || {});
+  openDrawer(id ? `Edit task ${id}` : "New task", `<form class="form" id="taskForm">
+    <div class="field full"><label for="t-title">Task</label><input id="t-title" name="title" value="${esc(t.title)}" required></div>
+    <div class="field"><label for="t-owner">Owner</label><select id="t-owner" name="owner">${S.settings.team.map((x) => `<option ${x === t.owner ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div>
+    <div class="field"><label for="t-due">Due</label><input id="t-due" name="due" type="date" value="${esc(ymd(t.due))}"></div>
+    <div class="field"><label for="t-priority">Priority</label><select id="t-priority" name="priority">${["high", "medium", "low"].map((p) => `<option ${p === t.priority ? "selected" : ""}>${p}</option>`).join("")}</select></div>
+    <div class="field"><label for="t-camp">Bet</label><select id="t-camp" name="campaign_id"><option value="">—</option>${S.campaigns.map((c) => `<option value="${esc(c.id)}" ${c.id === t.campaign_id ? "selected" : ""}>${esc(c.id + " " + c.name)}</option>`).join("")}</select></div>
+    <div class="field full"><label for="t-deal">Deal ID (optional)</label><input id="t-deal" name="deal_id" value="${esc(t.deal_id || "")}" list="dealIds"><datalist id="dealIds">${S.deals.map((d) => `<option value="${esc(d.id)}">${esc(d.company)}</option>`).join("")}</datalist></div>
+    <div class="field full"><label for="t-rat">Rationale</label><textarea id="t-rat" name="rationale" rows="2">${esc(t.rationale || "")}</textarea></div>
+    <div class="errors full" id="taskErr"></div></form>`,
+    `${id ? `<button class="btn danger" data-act="delete-task" data-id="${esc(id)}" type="button">Delete</button>` : ""}<button class="btn" data-act="close-drawer" type="button">Cancel</button><button class="btn primary" data-act="save-task" data-id="${esc(id || "")}" data-source="${esc((preset && preset.source) || "")}" type="button">${id ? "Save" : "Create task"}</button>`);
+}
+async function saveTask(id, source) {
+  const fd = Object.fromEntries(new FormData(document.getElementById("taskForm")));
+  if (!fd.title.trim() || !fd.due) { document.getElementById("taskErr").textContent = "Task and due date are required."; return; }
+  if (fd.deal_id && !S.deals.some((d) => d.id === fd.deal_id)) { document.getElementById("taskErr").textContent = `No deal ${fd.deal_id} exists.`; return; }
+  const old = id ? S.tasks.find((x) => x.id === id) : null;
+  const t = Object.assign({}, old || { id: newId("tasks"), status: "open", created_at: nowIso(), source: source || "manual" }, { title: fd.title.trim(), owner: fd.owner, due: fd.due, priority: fd.priority, campaign_id: fd.campaign_id || null, deal_id: fd.deal_id || null, rationale: fd.rationale });
+  if (await Store.put("tasks", t)) { closeDrawer(); toast(`Task ${t.id} saved.`); }
+}
+
+// ---------------- CAMPUS ----------------
+function vCampus() {
+  const c = S.campuses; const g = (M.campaigns.find((x) => x.id === "B3") || {}).gate || {};
+  const approved = c.filter((x) => x.approval === "approved").length, optins = c.reduce((a, x) => a + (+x.opt_ins || 0), 0), upg = c.reduce((a, x) => a + (+x.upgrade_opportunities || 0), 0), cost = c.reduce((a, x) => a + (+x.activation_cost || 0), 0);
+  return `<section class="kpis">
+    <div class="kpi"><div class="eyebrow">Written approvals</div><div class="v">${approved} / 5</div><div class="s">Scale gate 5 · reduce scope if &lt;3 by day 14</div></div>
+    <div class="kpi"><div class="eyebrow">Verified opt-ins</div><div class="v">${optins.toLocaleString("en-IN")}</div><div class="s">Pilot goal 1,000 (deduplicate across campuses)</div></div>
+    <div class="kpi"><div class="eyebrow">Sponsor upgrade opportunities</div><div class="v">${upg} / 3</div><div class="s">Gate verdict: ${esc((VERDICT[g.verdict] || ["", "—"])[1])}</div></div>
+    <div class="kpi"><div class="eyebrow">Cost per opt-in</div><div class="v">${optins ? money(cost / optins) : "N/A"}</div><div class="s">Activation cost ${money(cost)}</div></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>Delhi Campus Alliance tracker</h2><span class="muted">Club-level approvals only; no institutional logos without written permission. Changes save on edit.</span></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Institution</th><th>Club</th><th>Approval</th><th class="n">Opt-ins</th><th class="n">Upgrade opps</th><th class="n">Activation cost (₹)</th></tr></thead><tbody>
+  ${c.map((x) => `<tr><td><b>${esc(x.institution)}</b></td><td class="small">${esc(x.club)}</td>
+    <td><select id="cp-a-${esc(x.id)}" data-campus="${esc(x.id)}" data-f="approval" aria-label="Approval for ${esc(x.institution)}">${["not_contacted", "pending", "approved", "declined"].map((s) => `<option value="${s}" ${s === x.approval ? "selected" : ""}>${s.replace("_", " ")}</option>`).join("")}</select></td>
+    <td class="n"><input class="inline-edit" type="number" min="0" id="cp-o-${esc(x.id)}" data-campus="${esc(x.id)}" data-f="opt_ins" value="${esc(x.opt_ins)}" aria-label="Opt-ins"></td>
+    <td class="n"><input class="inline-edit" type="number" min="0" id="cp-u-${esc(x.id)}" data-campus="${esc(x.id)}" data-f="upgrade_opportunities" value="${esc(x.upgrade_opportunities)}" aria-label="Upgrade opportunities"></td>
+    <td class="n"><input class="inline-edit" type="number" min="0" step="500" id="cp-c-${esc(x.id)}" data-campus="${esc(x.id)}" data-f="activation_cost" value="${esc(x.activation_cost)}" aria-label="Activation cost"></td></tr>`).join("")}
+  </tbody></table></div></section>`;
+}
+
+// ---------------- MODEL & SETTINGS ----------------
+function vModel() {
+  const sc = ui.scenario || (ui.scenario = { base: cleanDoc(S.settings.model_base), stretch: cleanDoc(S.settings.model_stretch), proposalHours: 2 });
+  const pb = E.planModel(sc.base, { proposal: sc.proposalHours }), ps = E.planModel(sc.stretch, { proposal: sc.proposalHours });
+  const tbl = (key, p) => `<div class="tbl-wrap"><table><thead><tr><th>Segment</th><th class="n">Prospects</th><th class="n">Talk rate</th><th class="n">Proposal rate</th><th class="n">Win rate</th><th class="n">Avg deal (₹)</th><th class="n">Paid before opening</th><th class="n">Wins</th><th class="n">Cash</th></tr></thead><tbody>
+    ${p.rows.map((r, i) => `<tr><td>${esc(SEG_LABEL[r.segment])}</td>${["prospects", "talk_rate", "proposal_rate", "win_rate", "avg_deal", "paid_pct"].map((f) => `<td class="n"><input class="inline-edit" id="sc-${key}-${i}-${f}" data-sc="${key}" data-i="${i}" data-f="${f}" type="number" step="${f === "prospects" ? 1 : f === "avg_deal" ? 5000 : 0.01}" value="${esc(sc[key][i][f])}" aria-label="${esc(f)}"></td>`).join("")}<td class="n">${r.wins}</td><td class="n">${money(r.cash)}</td></tr>`).join("")}
+    </tbody><tfoot><tr><td>Total</td><td class="n">${p.total.prospects}</td><td class="n">${p.total.talks}</td><td class="n">${p.total.proposals}</td><td></td><td class="n">${money(p.total.contracted)} contracted</td><td class="n">${pct(p.total.realization, 1)}</td><td class="n">${p.total.wins}</td><td class="n">${money(p.total.cash)}</td></tr></tfoot></table></div>
+    <p class="small muted" style="margin-top:6px">Effort: ${p.total.hours.toLocaleString("en-IN")} hours vs ${S.settings.team_hours.toLocaleString("en-IN")} available (8 people × 4 h × 45 d). ${p.total.hours > S.settings.team_hours ? `<span class="pill p-crit">Over capacity by ${p.total.hours - S.settings.team_hours} h</span>` : `<span class="pill p-good">${S.settings.team_hours - p.total.hours} h headroom</span>`}</p>`;
+  return `<section class="panel"><div class="panel-head"><h2>Scenario simulator</h2><span class="muted">Planning assumptions only: edits here never change actual cash</span>
+      <span class="spacer"></span><label class="small muted" for="scPH">Proposal hours</label><input id="scPH" class="inline-edit" type="number" step="0.5" min="0.5" value="${sc.proposalHours}">
+      <button class="btn sm" data-act="sc-reset" type="button">Restore saved</button><button class="btn sm primary" data-act="sc-save" type="button">Save as team model</button></div>
+    <h3 style="margin:6px 0">Base case: ${money(pb.total.cash)}</h3>${tbl("base", pb)}
+    <h3 style="margin:16px 0 6px">Stretch case: ${money(ps.total.cash)} <span class="muted small">(+${money(ps.total.cash - pb.total.cash)} vs base)</span></h3>${tbl("stretch", ps)}
+    <p class="small muted" style="margin-top:8px">Cash = wins × average deal × fraction paid before opening. Rates are hypotheses until the matched pilots mature.</p></section>
+  <section class="grid2 even">
+    <div class="panel"><div class="panel-head"><h2>Evidence check</h2><span class="muted">Plan assumptions vs CampusFest 2025 workbook vs live Delhi records</span></div>
+      <div id="calib" class="small">${calibHtml()}</div></div>
+    <div class="panel"><div class="panel-head"><h2>Settings</h2><span class="muted">Shared with everyone using this data</span></div>
+      <form class="form" id="setForm">
+        <div class="field"><label for="s-asof">Simulated as-of date</label><input id="s-asof" name="as_of" type="date" value="${esc(S.settings.as_of)}"></div>
+        <div class="field"><label for="s-open">Opening day</label><input id="s-open" name="opening" type="date" value="${esc(ymd(S.settings.opening_at))}"></div>
+        <div class="field"><label for="s-base">Base target (₹)</label><input id="s-base" name="base_target" type="number" step="1000" value="${esc(S.settings.base_target)}"></div>
+        <div class="field"><label for="s-str">Stretch target (₹)</label><input id="s-str" name="stretch_target" type="number" step="1000" value="${esc(S.settings.stretch_target)}"></div>
+        <div class="full toolbar"><button class="btn" data-act="save-settings" type="button">Save settings</button><button class="btn danger" data-act="reset-demo" type="button">Restore demo data</button><span class="small muted" id="resetNote"></span></div>
+      </form>
+      <p class="small muted" style="margin-top:10px">North Star: ${esc(S.settings.north_star)}</p></div>
+  </section>`;
+}
+function calibHtml() {
+  if (!HIST) { loadHistory().then(() => { const el = document.getElementById("calib"); if (el) el.innerHTML = calibHtml(); }); return "Loading CampusFest 2025 evidence…"; }
+  const ov = E.histOverview(HIST, null), f = E.histCampaignFunnel(HIST, null), dc = E.histDaysToConfirm(HIST);
+  const warm = f.filter((r) => ["introduction", "web_inbound"].includes(r.channel)), cold = f.filter((r) => ["email", "linkedin"].includes(r.channel));
+  const sum = (a, k) => a.reduce((x, r) => x + r[k], 0);
+  const b1 = M.campaigns.find((c) => c.id === "B1");
+  return `<table><thead><tr><th>Question</th><th>Plan</th><th>CampusFest 2025</th><th>Delhi live</th></tr></thead><tbody>
+    <tr><td>Do warm intros beat cold outreach?</td><td>Bet 1 ranked first</td><td>${sum(warm, "confirmed")}/${sum(warm, "confirmed") + sum(warm, "lost_or_withdrawn")} warm/inbound opportunities won; cold ${sum(cold, "confirmed")} of ${sum(cold, "opportunities")}</td><td>B1 ${pct(b1 && b1.win.rate)} vs B0 cold ${pct((M.campaigns.find((c) => c.id === "B0") || { win: {} }).win.rate)}</td></tr>
+    <tr><td>Typical deal size</td><td>₹1–2.2L enterprise, ₹25–30K local</td><td>median confirmed ${money(ov.median_confirmed_value_inr)} (reported, not cash)</td><td>median signed ${money(median(M.deals.filter((d) => d.stage === "signed").map((d) => d.amount)))}</td></tr>
+    <tr><td>Opportunity to confirmation</td><td>local 5–14 d, enterprise 20–45 d</td><td>median ${dc.median_days == null ? "N/A" : dc.median_days.toFixed(0)} d (n=${dc.n})</td><td>see stage history</td></tr>
+    <tr><td>Goal attainment</td><td>₹28.42L base</td><td>${ov.confirmed_partnerships}/${ov.target_in_force.confirmed_partnerships_goal} partnerships (${pct(ov.confirmed_vs_goal)})</td><td>${pct(M.cash / M.base_target)} of base in cash</td></tr>
+    </tbody></table><p class="muted" style="margin-top:8px">CampusFest 2025 is a fictional dataset with no cash-receipt fields, so payment timing and realization rates cannot be calibrated from it; those stay assumptions.</p>`;
+}
+const median = (v) => { v = v.slice().sort((a, b) => a - b); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
+
+// ---------------- HISTORY ----------------
+function loadHistory() { return histPromise || (histPromise = fetch("data/historical.json").then((r) => r.json()).then((h) => (HIST = h))); }
+function vHistory() {
+  return `<section class="panel"><div class="panel-head"><h2>CampusFest 2025 sponsor dataset</h2><span class="muted">The supplied Challenge B workbook, unmodified. Fictional brands. Snapshot logic: latest version on or before the cutoff (end of day IST), duplicates removed by source ID.</span></div>
+    <div class="toolbar"><label for="hCut" class="small muted">Snapshot cutoff</label><input type="date" id="hCut" min="2025-01-15" max="2025-04-20" value="${esc(ui.histCutoff)}"><span class="small muted">Event: 12–13 Apr 2025 · records 15 Jan–20 Apr 2025</span></div></section>
+    <div id="histBody">${HIST ? vHistoryBody() : '<div class="panel empty">Loading the workbook…</div>'}</div>`;
+}
+function vHistoryBody() {
+  const c = ui.histCutoff, ov = E.histOverview(HIST, c), f = E.histCampaignFunnel(HIST, c), audit = E.histAudit(HIST);
+  const t = ov.target_in_force;
+  return `<section class="kpis">
+    <div class="kpi"><div class="eyebrow">Brands touched</div><div class="v">${ov.brands_touched}</div><div class="s">outreach, intro or inbound</div></div>
+    <div class="kpi"><div class="eyebrow">Qualified brands</div><div class="v">${ov.qualified_brands}</div><div class="s">goal ${t ? t.qualified_brands_goal : "N/A"} · ${pct(ov.qualified_vs_goal)}</div></div>
+    <div class="kpi"><div class="eyebrow">Confirmed partnerships</div><div class="v">${ov.confirmed_partnerships}</div><div class="s">goal ${t ? t.confirmed_partnerships_goal : "N/A"} · ${pct(ov.confirmed_vs_goal)}</div></div>
+    <div class="kpi"><div class="eyebrow">Confirmed value</div><div class="v">${money(ov.confirmed_value_inr)}</div><div class="s">reported amount, not bank receipt</div></div>
+    <div class="kpi"><div class="eyebrow">Target in force</div><div class="v" style="font-size:1.1rem">${esc(t ? t.target_version : "None yet")}</div><div class="s">${t ? "effective " + dshort(t.effective_at) : ""}</div></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>Funnel by acquisition campaign</h2><span class="muted">Distinct brands per step; opportunity win rate = confirmed ÷ (confirmed + lost/withdrawn)</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Channel</th><th class="n">Attempts</th><th class="n">Brands touched</th><th class="n">Positive reply</th><th class="n">Meeting held</th><th class="n">Qualified</th><th class="n">Opps</th><th class="n">Confirmed</th><th class="n">Value</th><th class="n">Opp win</th><th class="n">Opt-outs</th></tr></thead><tbody>
+    ${f.map((r) => `<tr><td><b>${esc(r.campaign)}</b> <span class="mono small muted">${esc(r.campaign_id)}</span></td><td class="small">${esc(r.channel)}</td><td class="n">${r.attempts}</td><td class="n">${r.brands_touched}</td><td class="n">${r.positive_reply_brands}</td><td class="n">${r.meeting_brands}</td><td class="n">${r.qualified_brands}</td><td class="n">${r.opportunities}</td><td class="n"><b>${r.confirmed}</b></td><td class="n">${money(r.confirmed_value_inr)}</td><td class="n">${pct(r.opp_win_rate)}</td><td class="n">${r.opt_outs}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small" style="margin-top:8px"><b>What this tells the Delhi plan:</b> ${pct(ov.warm_or_inbound_share_of_confirmed)} of confirmed partnerships at this cutoff came from introductions or inbound forms. Cold email and LinkedIn generated replies and meetings but ${f.filter((r) => ["email", "linkedin"].includes(r.channel)).reduce((a, r) => a + r.confirmed, 0)} confirmations. This is observational association, not proof of causal lift.</p></section>
+  <section class="grid2 even">
+    <div class="panel"><div class="panel-head"><h2>Opportunity stages at cutoff</h2></div>${barList(ov.opportunity_stage_counts)}</div>
+    <div class="panel"><div class="panel-head"><h2>Data audit</h2><span class="muted">Original rows preserved; deduplicated at query time</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Table</th><th class="n">Rows</th><th class="n">Unique IDs</th><th class="n">Retries removed</th></tr></thead><tbody>
+      ${Object.entries(audit).map(([k, a]) => `<tr><td>${esc(k)}</td><td class="n">${a.rows}</td><td class="n">${a.unique}</td><td class="n">${a.duplicates_removed || ""}</td></tr>`).join("")}
+      </tbody></table></div><p class="small muted" style="margin-top:8px">Not in the workbook: cash receipts, invoice dates, GST, contact emails, budgets. Questions about these get "the data cannot answer".</p></div>
+  </section>`;
+}
+function barList(obj) {
+  const e = Object.entries(obj).sort((a, b) => b[1] - a[1]); const max = Math.max(1, ...e.map((x) => x[1]));
+  return `<div class="funnel">${e.map(([k, v]) => `<div class="frow" title="${esc(k)}: ${v}"><span class="small">${esc(k.replace(/_/g, " "))}</span><div class="fbar"><span style="width:${(v / max) * 100}%">${v}</span></div><span></span></div>`).join("")}</div>`;
+}
+
+// ---------------- drawer ----------------
+function openDrawer(title, body, foot) {
+  document.getElementById("drawerRoot").innerHTML = `<div class="scrim" data-act="close-drawer"></div><div class="drawer" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="drawer-head"><h2>${esc(title)}</h2><button class="btn sm ghost" style="margin-left:auto" data-act="close-drawer" type="button">Close</button></div><div class="drawer-body">${body}</div><div class="drawer-foot">${foot}</div></div>`;
+  const first = document.querySelector(".drawer input, .drawer select"); if (first) first.focus();
+}
+function closeDrawer() { document.getElementById("drawerRoot").innerHTML = ""; }
+
+// ---------------- events ----------------
+function wireChrome() {
+  window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
+  ui.tab = TABS.some((t) => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : "command";
+  document.getElementById("asOf").addEventListener("change", (e) => { if (e.target.value) Store.setSettings({ as_of: e.target.value }).then(() => toast("As-of date set to " + dshort(e.target.value) + ". Every metric recomputed.")); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (document.getElementById("drawerRoot").innerHTML) closeDrawer(); } });
+  document.addEventListener("click", onClick);
+  document.addEventListener("input", onInput);
+  document.addEventListener("change", onChange);
+  window.addEventListener("resize", () => renderChrome());
+  initAI();
+}
+async function onClick(e) {
+  const tab = e.target.closest("[data-tab]"); if (tab) return setTab(tab.dataset.tab);
+  const go = e.target.closest("[data-goto]"); if (go) return setTab(go.dataset.goto);
+  const el = e.target.closest("[data-act]");
+  if (!el) { const row = e.target.closest("tr[data-deal]"); if (row) dealDrawer(row.dataset.deal); return; }
+  const a = el.dataset.act, id = el.dataset.id;
+  if (a === "close-drawer") return closeDrawer();
+  if (a === "new-deal") return dealDrawer(null);
+  if (a === "save-deal") return saveDeal(id);
+  if (a === "save-receipt") return saveReceipt();
+  if (a === "new-invoice") return invoiceDrawer(el.dataset.deal);
+  if (a === "save-invoice") return saveInvoice(el.dataset.deal);
+  if (a === "save-bet") return saveBet(id);
+  if (a === "log-decision") { const fd = Object.fromEntries(new FormData(document.getElementById("df-" + id))); return logDecision(id, fd.decision, fd.reason); }
+  if (a === "new-task") return taskDrawer(null);
+  if (a === "edit-task") return taskDrawer(id);
+  if (a === "save-task") return saveTask(id || null, el.dataset.source);
+  if (a === "delete-task") { if (await Store.del("tasks", id)) { closeDrawer(); toast(`Task ${id} deleted.`); } return; }
+  if (a === "alert-task") { const t = ui.alertTasks[+el.dataset.i]; return taskDrawer(null, Object.assign({ due: S.settings.as_of, rationale: "Raised from the Needs attention panel." }, t)); }
+  if (a === "sc-reset") { ui.scenario = null; return renderView(); }
+  if (a === "sc-save") { await Store.setSettings({ model_base: ui.scenario.base, model_stretch: ui.scenario.stretch }); return toast("Scenario saved as the team model."); }
+  if (a === "save-settings") {
+    const fd = Object.fromEntries(new FormData(document.getElementById("setForm")));
+    if (!fd.as_of || !fd.opening || !(+fd.base_target > 0) || !(+fd.stretch_target >= +fd.base_target)) return toast("Check the dates, and keep stretch at or above base.");
+    await Store.setSettings({ as_of: fd.as_of, opening_at: isoAt(fd.opening, "10:00"), base_target: +fd.base_target, stretch_target: +fd.stretch_target }); return toast("Settings saved.");
+  }
+  if (a === "reset-demo") {
+    if (el.dataset.confirm !== "1") { el.dataset.confirm = "1"; el.textContent = "Click again to replace all records"; document.getElementById("resetNote").textContent = "This replaces every record with the seeded demo scenario."; return; }
+    if (!SEED) return toast("Seed file could not be loaded.");
+    await Store.resetTo(SEED); ui.scenario = null; return toast("Demo data restored: ₹18.00L cash, ₹26.00L forecast.");
+  }
+  if (a === "reset-sandbox") {
+    if (el.dataset.confirm !== "1") { el.dataset.confirm = "1"; el.textContent = "Click again to discard your edits"; return; }
+    Store.lsClear(); const snap = Store.db ? await subscribeDb(Store.db) : null;
+    Store.useLocal(snap && snap.settings && snap.deals.length ? snap : { settings: SEED.settings, ...Object.fromEntries(COLS.map((c) => [c, SEED[c]])) }, Store.db ? "sandbox" : "local");
+    return toast("Sandbox reset.");
+  }
+  if (a === "toggle-task") { const t = S.tasks.find((x) => x.id === id); await Store.put("tasks", Object.assign({}, t, { status: el.checked ? "done" : "open", done_at: el.checked ? nowIso() : null })); return toast(el.checked ? `${id} done.` : `${id} reopened.`); }
+  if (a === "ai-confirm") return confirmProposal(id);
+  if (a === "ai-dismiss") return dismissProposal(id);
+  if (a === "ai-edit") { const p = AI.proposals[id]; if (p && p.kind === "task") taskDrawer(null, Object.assign({ source: "ai" }, p.data)); return; }
+}
+function onInput(e) {
+  const t = e.target;
+  if (t.id === "pq") { ui.q = t.value; clearTimeout(onInput.t); onInput.t = setTimeout(renderView, 160); }
+  if (t.dataset.sc) { const v = Number(t.value); if (isFinite(v)) { ui.scenario[t.dataset.sc][+t.dataset.i][t.dataset.f] = v; clearTimeout(onInput.s); onInput.s = setTimeout(renderView, 350); } }
+  if (t.id === "scPH") { const v = Number(t.value); if (v > 0) { ui.scenario.proposalHours = v; clearTimeout(onInput.s); onInput.s = setTimeout(renderView, 350); } }
+}
+async function onChange(e) {
+  const t = e.target;
+  if (t.id === "pCamp") { ui.fCamp = t.value; renderView(); } else if (t.id === "pStage") { ui.fStage = t.value; renderView(); }
+  else if (t.id === "pOwner") { ui.fOwner = t.value; renderView(); } else if (t.id === "pSeg") { ui.fSeg = t.value; renderView(); }
+  else if (t.id === "tFilter") { ui.taskFilter = t.value; renderView(); } else if (t.id === "tOwner") { ui.taskOwner = t.value; renderView(); }
+  else if (t.id === "hCut") { if (t.value) { ui.histCutoff = t.value; const h = document.getElementById("histBody"); if (h && HIST) h.innerHTML = vHistoryBody(); } }
+  else if (t.id === "r-invoice") { document.getElementById("r-deal-wrap").hidden = !!t.value; const inv = M.invoices.find((i) => i.id === t.value); if (inv) document.getElementById("r-amount").value = Math.round(inv.outstanding); }
+  else if (t.dataset.campus) {
+    const x = S.campuses.find((c) => c.id === t.dataset.campus); const f = t.dataset.f;
+    const v = f === "approval" ? t.value : Math.max(0, Number(t.value) || 0);
+    if (x[f] !== v) { await Store.put("campuses", Object.assign({}, x, { [f]: v })); toast(`${x.institution} updated.`); }
+  }
+}
+
+// ======================================================================
+// AI growth analyst: Claude with page tools over the live records
+// (claude.ai viewer), or Gemini through /api/llm when self-hosted.
+// Every number comes from engine.js tool calls; writes need user confirmation.
+// ======================================================================
+const AI = { sample: null, mode: "none", turns: [], proposals: {}, ctl: null, busy: false, notes: [], pending: [], liveTrace: [], streaming: null };
+const SUGGEST = [
+  "Why are we behind the ₹28.42L base target?",
+  "Rank unpaid invoices by risk and propose a finance task for the riskiest one",
+  "Which bets should we scale, change or stop, and why?",
+  "In CampusFest 2025, how did warm intros compare with cold email?",
+  "What is the GST number of our biggest sponsor?",
+];
+const LIVE_FIELDS = {
+  deals: "id, company, persona, segment(finance|mobility_tech|consumer_media|institutional|local), cluster, campaign_id, owner, stage(prospect|talk|proposal|negotiation|signed|lost), lost_from, amount, p_win, p_timely, expected_close, fits_deadline, paid, remaining, expected_remaining, expected_per_hour, overdue, max_days_overdue, effort_hours, next_action, next_action_due, created_at",
+  invoices: "id, deal_id, company, owner, segment, campaign_id, terms(cash_first|standard), amount, paid, outstanding, due_date, days_overdue, status(paid|partial|open|overdue), installment",
+  receipts: "id, invoice_id, deal_id, amount, cleared_at, type(receipt|refund), mode",
+  tasks: "id, title, owner, due, status(open|done), priority, campaign_id, deal_id, source, rationale",
+  campaigns: "id, name, kind, owner, status, target_cash, lift_target, budget, spend, deals, cash, expected_remaining, forecast, gate_verdict, gate_value, gate_sample, gate_label, win_rate, won, matured",
+  campuses: "id, institution, club, approval, opt_ins, upgrade_opportunities, activation_cost",
+  decisions: "id, campaign_id, decision, reason, at, by",
+};
+const HIST_TABLES = "event, targets, brands, contacts, campaigns, interactions, qualification, opportunities, opportunity_history, activations";
+function liveRows(col) {
+  if (col === "deals") return M.deals.map((d) => ({ id: d.id, company: d.company, persona: d.persona, segment: d.segment, cluster: d.cluster, campaign_id: d.campaign_id, owner: d.owner, stage: d.stage, lost_from: d.lost_from, amount: d.amount, p_win: d.p_win, p_timely: d.p_timely_used, expected_close: ymd(d.expected_close), fits_deadline: d.fits_deadline, paid: d.paid, remaining: d.remaining, expected_remaining: Math.round(d.expected_remaining), expected_per_hour: Math.round(d.expected_per_hour), overdue: d.overdue, max_days_overdue: d.max_days_overdue, effort_hours: d.effort_hours, next_action: d.next_action, next_action_due: ymd(d.next_action_due), created_at: ymd(d.created_at) }));
+  if (col === "invoices") return M.invoices.map((i) => ({ id: i.id, deal_id: i.deal_id, company: i.company, owner: i.owner, segment: i.segment, campaign_id: i.campaign_id, terms: i.terms, amount: i.amount, paid: i.paid, outstanding: i.outstanding, due_date: i.due_date, days_overdue: i.days_overdue, status: i.status, installment: i.installment }));
+  if (col === "receipts") return E.dedupeReceipts(S.receipts).map((r) => ({ id: r.id, invoice_id: r.invoice_id, deal_id: r.deal_id, amount: r.amount, cleared_at: ymd(r.cleared_at), type: r.type, mode: r.mode }));
+  if (col === "campaigns") return M.campaigns.map(campSummary);
+  if (S[col]) return S[col].map((x) => Object.assign({}, x));
+  throw new Error("Unknown collection " + col + ". Use one of: " + Object.keys(LIVE_FIELDS).join(", "));
+}
+function campSummary(c) { return { id: c.id, name: c.name, kind: c.kind, owner: c.owner, status: c.status, target_cash: c.target_cash, lift_target: c.lift_target, budget: c.budget, spend: c.spend, deals: c.deals, cash: Math.round(c.cash), expected_remaining: Math.round(c.expected_remaining), forecast: Math.round(c.forecast), gate_verdict: c.gate.verdict, gate_value: c.gate.value == null ? null : E.round(c.gate.value, 3), gate_sample: c.gate.sample, gate_label: c.gate.label, gate_note: c.gate.note, win_rate: c.win.rate == null ? null : E.round(c.win.rate, 3), won: c.win.won, matured: c.win.matured, hypothesis: c.hypothesis }; }
+function overviewObj() {
+  return {
+    as_of: S.settings.as_of, opening_at: S.settings.opening_at, day: M.day, days_remaining: M.days_remaining, data_kind: "SIMULATED live operating records (fictional companies)",
+    cleared_cash_inr: Math.round(M.cash), refunds_inr: M.refunds, post_event_cash_inr: M.post_event_cash,
+    forecast_inr: Math.round(M.forecast), expected_remaining_inr: Math.round(M.expected_remaining),
+    base_target_inr: M.base_target, stretch_target_inr: M.stretch_target, forecast_gap_to_base_inr: Math.round(M.forecast_gap_to_base), cash_gap_to_base_inr: Math.round(M.gap_to_base),
+    required_per_day_for_base_inr: M.required_per_day_base == null ? null : Math.round(M.required_per_day_base),
+    signed_value_inr: M.signed_value, signed_count: M.signed_count, outstanding_signed_inr: Math.round(M.outstanding_signed), overdue_inr: Math.round(M.overdue),
+    open_pipeline_inr: M.open_pipeline_value, open_pipeline_count: M.open_pipeline_count, excluded_after_opening_inr: M.excluded_late_value, excluded_after_opening_count: M.excluded_late_count,
+    funnel: M.funnel.map((f) => ({ stage: f.label, n: f.n, conv_from_prev: f.conv == null ? null : E.round(f.conv, 3) })),
+    win_rate: M.win, on_time_collection: { all: rate3(M.on_time_collection), cash_first: rate3(M.on_time_by_terms.cash_first), standard: rate3(M.on_time_by_terms.standard) },
+    spend_inr: M.spend, budget_inr: M.budget, reserve_inr: 15000, tasks_open: M.tasks_open, tasks_overdue: M.tasks_overdue,
+    segments: M.segments.map((g) => ({ segment: g.segment, deals: g.deals, signed: g.signed, signed_value: g.signed_value, cash: Math.round(g.cash), expected_remaining: Math.round(g.expected_remaining) })),
+    forecast_formula: "cleared cash (pre-opening, <= as_of, net refunds) + sum over non-lost deals that can close before opening of remaining unpaid amount x P(win) x P(pays before opening | win)",
+  };
+}
+const rate3 = (o) => ({ invoices_due: o.invoices_due, due_inr: o.due_amount, on_time_inr: Math.round(o.on_time_amount), rate: o.rate == null ? null : E.round(o.rate, 3) });
+const FILTER_SCHEMA = { type: "array", description: "AND-ed filters", items: { type: "object", properties: { field: { type: "string" }, op: { type: "string", description: "== != > >= < <= contains in(comma-separated) before after" }, value: { type: "string" } }, required: ["field", "op", "value"] } };
+const QUERY_PROPS = { filters: FILTER_SCHEMA, group_by: { type: "string" }, metric: { type: "string", description: "rows (default without group_by) | count | sum | avg | median | min | max | distinct" }, field: { type: "string", description: "field for sum/avg/median/min/max/distinct" }, sort_by: { type: "string" }, sort_dir: { type: "string", description: "asc or desc" }, limit: { type: "number" }, fields: { type: "array", items: { type: "string" }, description: "columns to return for rows" } };
+const clip = (o) => { let s = JSON.stringify(o); if (s.length > 28000) s = s.slice(0, 28000) + '…"(truncated: narrow the query)"'; return s; };
+function aiTools(trace) {
+  const T = (name, description, properties, required, fn) => ({ name, description, inputSchema: { type: "object", properties: properties || {}, required: required || [] },
+    execute: async (input) => { trace(name, input); return clip(await fn(input || {})); } });
+  return [
+    T("get_overview", "Live headline numbers at the as-of date: cleared cash, forecast, targets, gaps, signed/outstanding/overdue, funnel, on-time collection, segments. Call first for any performance question.", {}, [], () => overviewObj()),
+    T("get_bets", "The five ranked bets (+ the stopped cold-email control B0): cash, forecast, targets, spend vs budget, win rate, and the computed scale/hold/pivot_stop gate verdict with its threshold.", {}, [], () => M.campaigns.map(campSummary)),
+    T("query_live", "Filter, group and aggregate live records. collection: deals|invoices|receipts|tasks|campaigns|campuses|decisions. Fields: " + Object.entries(LIVE_FIELDS).map(([k, v]) => k + ": " + v).join(" || "), Object.assign({ collection: { type: "string" } }, QUERY_PROPS), ["collection"],
+      (q) => E.queryRows(liveRows(String(q.collection)), q)),
+    T("rank_unpaid_invoices", "Unpaid invoices ranked by collection risk 0-100 with score components (days overdue, low P(on time), segment cycle, due after opening).", { limit: { type: "number" } }, [], (q) => E.rankUnpaidInvoices(S, Math.min(+q.limit || 10, 40))),
+    T("historical_overview", "CampusFest 2025 (supplied Challenge B workbook, fictional, historical) overview at a cutoff date YYYY-MM-DD between 2025-01-15 and 2025-04-20 (omit for all records): brands touched, qualified, confirmed partnerships and value vs the target version in force.", { cutoff: { type: "string" } }, [], (q) => { const o = E.histOverview(HIST, q.cutoff || null); delete o.event; return o; }),
+    T("historical_campaign_funnel", "CampusFest 2025 funnel per sponsor campaign (SC01-SC06) at a cutoff: attempts, brands touched, positive replies, meetings, qualified, opportunities, confirmed, value, win rate, opt-outs.", { cutoff: { type: "string" } }, [], (q) => E.histCampaignFunnel(HIST, q.cutoff || null)),
+    T("query_historical", "Query any CampusFest 2025 table with dedupe and latest-version-at-cutoff applied. Tables: " + HIST_TABLES + ". Field names are the workbook's own (e.g. interactions.event_type/outcome/brand_id/sponsor_campaign_id; opportunity_history.stage/confirmed_value_inr/proposed_value_inr; brands.industry/owner_name; qualification.qualification_status).", Object.assign({ table: { type: "string" }, cutoff: { type: "string" } }, QUERY_PROPS), ["table"],
+      (q) => E.queryRows(E.histTable(HIST, String(q.table), q.cutoff || null), q)),
+    T("calculate", "Exact arithmetic on numbers (+ - * / parentheses, % suffix). Use for any derived figure instead of mental math.", { expression: { type: "string" } }, ["expression"], (q) => ({ expression: q.expression, result: E.safeCalc(q.expression) })),
+    T("propose_task", "Propose a task. This does NOT save it: it shows the user a confirmation card. Owner must be one of the team names exactly; due YYYY-MM-DD.", { title: { type: "string" }, owner: { type: "string", description: "One of: " + S.settings.team.join("; ") }, due: { type: "string" }, priority: { type: "string", description: "high|medium|low" }, deal_id: { type: "string" }, campaign_id: { type: "string" }, rationale: { type: "string", description: "Evidence with record IDs" } }, ["title", "owner", "due", "rationale"],
+      (q) => proposeTask(q)),
+    T("propose_decision", "Propose logging a scale/hold/pivot/stop decision on a bet. Shows a confirmation card; nothing is saved until the user confirms.", { campaign_id: { type: "string" }, decision: { type: "string", description: "scale|hold|pivot|stop" }, reason: { type: "string" } }, ["campaign_id", "decision", "reason"],
+      (q) => proposeDecision(q)),
+  ];
+}
+function proposeTask(q) {
+  const owner = S.settings.team.find((t) => t === q.owner) || S.settings.team.find((t) => t.toLowerCase().includes(String(q.owner || "").toLowerCase().split(" ")[0])) || null;
+  if (!owner) throw new Error("Unknown owner. Use one of: " + S.settings.team.join("; "));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(q.due))) throw new Error("due must be YYYY-MM-DD");
+  if (q.deal_id && !S.deals.some((d) => d.id === q.deal_id)) throw new Error("No deal " + q.deal_id);
+  if (q.campaign_id && !S.campaigns.some((c) => c.id === q.campaign_id)) throw new Error("No bet " + q.campaign_id);
+  const pid = "P" + (Object.keys(AI.proposals).length + 1);
+  AI.proposals[pid] = { kind: "task", state: "pending", data: { title: String(q.title).slice(0, 200), owner, due: q.due, priority: ["high", "medium", "low"].includes(q.priority) ? q.priority : "medium", deal_id: q.deal_id || "", campaign_id: q.campaign_id || "", rationale: String(q.rationale || "").slice(0, 600) } };
+  AI.pending.push(pid);
+  return { proposal_id: pid, status: "awaiting_user_confirmation", note: "Shown to the user as a card. Not saved. Tell the user to confirm it." };
+}
+function proposeDecision(q) {
+  if (!S.campaigns.some((c) => c.id === q.campaign_id)) throw new Error("No bet " + q.campaign_id);
+  if (!["scale", "hold", "pivot", "stop"].includes(q.decision)) throw new Error("decision must be scale|hold|pivot|stop");
+  const pid = "P" + (Object.keys(AI.proposals).length + 1);
+  AI.proposals[pid] = { kind: "decision", state: "pending", data: { campaign_id: q.campaign_id, decision: q.decision, reason: String(q.reason).slice(0, 600) } };
+  AI.pending.push(pid);
+  return { proposal_id: pid, status: "awaiting_user_confirmation" };
+}
+function rulesText() {
+  return `You are SponsorOS, the sponsorship growth analyst inside the NEXUS Delhi NCR command center (RISA Growth APM, Challenge B: maximise sponsorship cash collected before the festival).
+North Star: ${S.settings.north_star}
+Two separate data sources. Never mix them, and say which one you used:
+1) LIVE records: simulated operating data for the Delhi festival (fictional companies; not real partners). As-of date ${S.settings.as_of} (day ${M.day} of 60), opening ${S.settings.opening_at}. Tools: get_overview, get_bets, query_live, rank_unpaid_invoices.
+2) HISTORICAL: the supplied CampusFest 2025 sponsor workbook (fictional, Jan-Apr 2025). It has no cash receipts: "confirmed_value_inr" is a reported amount, not bank receipt. Tools: historical_overview, historical_campaign_funnel, query_historical.
+Rules:
+- Facts and numbers only from tool results in this conversation. Call tools before answering a data question; prefer one well-aimed query. Use calculate for derived arithmetic.
+- Money in ₹ lakh with 2 decimals (₹1L = 100,000 INR). Cite record IDs (deal D012, invoice INV004, bet B2, campaign SC02) and state the as-of date or cutoff and any filters.
+- Label each claim as actual (cleared cash), forecast (probability-weighted), or assumption (planning model/probabilities set by the team). Mention sample sizes (n) when judging rates; small samples are directional.
+- If the records cannot answer (e.g. GST numbers, emails, contracts, sentiment, causal uplift, anything not in the fields), say so plainly, name the missing field, and suggest what data would answer it. Never invent payments, partners, contacts or numbers.
+- To create a task or log a decision call propose_task / propose_decision. That only shows a card; say "confirm the card to save it". Never claim something was saved unless a note says the user confirmed it.
+- Format: lead with the direct answer in 1-2 sentences, then short evidence bullets, then 1-3 recommended actions (owner + date) when useful. Keep under ~220 words unless asked for detail. Markdown bullets and **bold** are fine; no tables wider than 4 columns.
+Team (exact owner names): ${S.settings.team.join("; ")}.`;
+}
+function initAI() {
+  const panel = document.getElementById("ai"), shell = document.getElementById("shell");
+  const show = (on) => { panel.hidden = !on; shell.classList.toggle("with-ai", on); try { localStorage.setItem("sponsoros.ai", on ? "1" : "0"); } catch (e) {} renderChrome(); };
+  let pref = null; try { pref = localStorage.getItem("sponsoros.ai"); } catch (e) {}
+  show(window.innerWidth >= 1180 ? pref !== "0" : false);
+  document.getElementById("aiToggle").onclick = () => show(panel.hidden);
+  document.getElementById("aiClose").onclick = () => show(false);
+  document.getElementById("aiClear").onclick = () => { AI.turns = []; AI.proposals = {}; AI.notes = []; renderAILog(); };
+  document.getElementById("aiSuggest").innerHTML = SUGGEST.map((s, i) => `<button type="button" data-sug="${i}">${esc(s)}</button>`).join("");
+  document.getElementById("aiSuggest").onclick = (e) => { const b = e.target.closest("[data-sug]"); if (b) ask(SUGGEST[+b.dataset.sug]); };
+  document.getElementById("aiForm").onsubmit = (e) => { e.preventDefault(); const v = document.getElementById("aiInput").value.trim(); if (v) ask(v); };
+  document.getElementById("aiInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("aiForm").requestSubmit(); } });
+  document.getElementById("aiStop").onclick = () => AI.ctl && AI.ctl.abort();
+  renderAILog();
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("sample").then(async (fn) => {
+      if (!fn) return setAIMode("gemini");
+      AI.sample = fn; let lim = null; try { lim = await fn.limits(); } catch (e) {}
+      setAIMode(lim && lim.tools ? "claude" : "claude-notools");
+    }).catch(() => setAIMode("gemini"));
+  } else setAIMode("gemini");
+}
+function setAIMode(m) {
+  AI.mode = m;
+  document.getElementById("aiStatus").textContent = m === "claude" ? "Claude, using tools over the live records and the CampusFest 2025 workbook." : m === "claude-notools" ? "Claude (summary mode: this viewer cannot run page tools)." : "Self-hosted mode: answers through the server's Gemini key, if configured.";
+}
+function renderAILog(streamText) {
+  const log = document.getElementById("aiLog");
+  const items = AI.turns.map((t, i) => {
+    if (t.role === "user") return `<div class="msg user"><div class="body">${esc(t.display || t.content)}</div></div>`;
+    const cards = (t.proposals || []).map(proposalCard).join("");
+    return `<div class="msg"><div class="who">Analyst</div><div class="body">${mdLite(t.content)}</div>${t.trace && t.trace.length ? `<div class="trace">Checked: ${esc(t.trace.join(" · "))}</div>` : ""}${cards}</div>`;
+  });
+  if (streamText != null) items.push(`<div class="msg"><div class="who">Analyst</div><div class="body">${streamText ? mdLite(streamText) : '<span class="muted">Thinking…</span>'}</div>${AI.liveTrace && AI.liveTrace.length ? `<div class="trace">Checking: ${esc(AI.liveTrace.join(" · "))}</div>` : ""}</div>`);
+  log.innerHTML = items.join("") || `<div class="small muted">Ask about cleared cash, the forecast gap, risky invoices, which bets to scale or stop, or the CampusFest 2025 history. Answers are computed from the records you see, and tasks are only saved after you confirm them.</div>`;
+  log.scrollTop = log.scrollHeight;
+}
+function proposalCard(pid) {
+  const p = AI.proposals[pid]; if (!p) return "";
+  const d = p.data;
+  const body = p.kind === "task"
+    ? `<div><b>${esc(d.title)}</b></div><div class="k">Owner ${esc(d.owner)} · due ${esc(d.due)} · ${esc(d.priority)}${d.deal_id ? " · deal " + esc(d.deal_id) : ""}${d.campaign_id ? " · bet " + esc(d.campaign_id) : ""}</div><div class="small">${esc(d.rationale)}</div>`
+    : `<div><b>Log decision: ${esc(d.decision)} ${esc(d.campaign_id)} (${esc(campName(d.campaign_id))})</b></div><div class="small">${esc(d.reason)}</div>`;
+  const foot = p.state === "pending"
+    ? `<div class="toolbar"><button class="btn sm primary" data-act="ai-confirm" data-id="${pid}" type="button">Confirm and save</button>${p.kind === "task" ? `<button class="btn sm" data-act="ai-edit" data-id="${pid}" type="button">Edit first</button>` : ""}<button class="btn sm ghost" data-act="ai-dismiss" data-id="${pid}" type="button">Dismiss</button></div>`
+    : `<div class="small">${p.state === "saved" ? `<span class="pill p-good">Saved as ${esc(p.savedId)}</span>` : '<span class="pill p-mute">Dismissed</span>'}</div>`;
+  return `<div class="proposal"><div class="eyebrow">Proposed ${p.kind === "task" ? "task" : "decision"} · needs your confirmation</div>${body}${foot}</div>`;
+}
+async function confirmProposal(pid) {
+  const p = AI.proposals[pid]; if (!p || p.state !== "pending") return;
+  if (p.kind === "task") {
+    const t = Object.assign({ id: newId("tasks"), status: "open", created_at: nowIso(), source: "ai" }, p.data, { deal_id: p.data.deal_id || null, campaign_id: p.data.campaign_id || null });
+    if (await Store.put("tasks", t)) { p.state = "saved"; p.savedId = t.id; AI.notes.push(`User confirmed proposal ${pid}: task ${t.id} "${t.title}" is now saved.`); toast(`Task ${t.id} saved. Open the Tasks tab to see it.`); }
+  } else {
+    const x = await logDecision(p.data.campaign_id, p.data.decision, p.data.reason, S.settings.team[0], "ai");
+    if (x) { p.state = "saved"; p.savedId = x.id; AI.notes.push(`User confirmed proposal ${pid}: decision ${x.id} logged.`); }
+  }
+  renderAILog();
+}
+function dismissProposal(pid) { const p = AI.proposals[pid]; if (p) { p.state = "dismissed"; AI.notes.push(`User dismissed proposal ${pid}.`); } renderAILog(); }
+
+async function ask(text) {
+  if (AI.busy || !S) return;
+  document.getElementById("aiInput").value = "";
+  const note = AI.notes.length ? "[App notes: " + AI.notes.join(" ") + "]\n" : ""; AI.notes = [];
+  AI.turns.push({ role: "user", content: note + text, display: text });
+  AI.busy = true; AI.pending = []; AI.liveTrace = [];
+  document.getElementById("aiSend").disabled = true; document.getElementById("aiStop").hidden = false;
+  renderAILog("");
+  const trace = (name, input) => { const tag = name + (input && (input.collection || input.table) ? `(${input.collection || input.table})` : ""); AI.liveTrace.push(tag); renderAILog(AI.streaming || ""); };
+  AI.streaming = "";
+  const needHist = /campusfest|2025|historical|history|last year|SC0\d|cold email|warm intro/i.test(text);
+  try {
+    if (needHist || AI.mode !== "claude") await loadHistory();
+    else loadHistory();
+    const tools = aiTools(trace);
+    const history = AI.turns.slice(-14).map((t) => ({ role: t.role, content: t.content }));
+    let answer;
+    if (AI.mode === "claude") {
+      AI.ctl = new AbortController();
+      const r = await AI.sample([{ role: "user", content: rulesText() }, ...history], { tools, cache: false, signal: AI.ctl.signal, onText: ({ text }) => { AI.streaming = text; renderAILog(text); } });
+      answer = r.text + (r.truncated ? "\n\n_(Answer cut short. Ask for less at a time.)_" : "");
+    } else if (AI.mode === "claude-notools") {
+      AI.ctl = new AbortController();
+      const ctx = "\n\nDATA SNAPSHOT (live, as-of " + S.settings.as_of + "):\n" + clip({ overview: overviewObj(), bets: M.campaigns.map(campSummary), risky_invoices: E.rankUnpaidInvoices(S, 8), campusfest_2025: HIST ? E.histCampaignFunnel(HIST, null) : "not loaded" }) + "\nYou cannot run tools or create tasks in this view; recommend tasks in text instead.";
+      const r = await AI.sample([{ role: "user", content: rulesText() + ctx }, ...history], { cache: false, signal: AI.ctl.signal, onText: ({ text }) => { AI.streaming = text; renderAILog(text); } });
+      answer = r.text;
+    } else {
+      answer = await geminiAgent(rulesText(), history, tools);
+    }
+    AI.turns.push({ role: "assistant", content: answer, trace: AI.liveTrace.slice(), proposals: AI.pending.slice() });
+  } catch (e) {
+    const code = e && e.code;
+    const msg = code === "cancelled" ? "Stopped." : code === "not_granted" || code === "sampling_disabled" ? "Claude is not allowed for this page in your account, so the analyst is unavailable here. The dashboard still works." : code === "rate_limited" ? "Too many requests right now. Try again in a minute." : (e && e.message) || "The analyst could not answer. Try again.";
+    AI.turns.push({ role: "assistant", content: (e && e.text ? e.text + "\n\n" : "") + "_" + msg + "_", trace: AI.liveTrace.slice(), proposals: AI.pending.slice() });
+  } finally {
+    AI.busy = false; AI.ctl = null; AI.streaming = null;
+    document.getElementById("aiSend").disabled = false; document.getElementById("aiStop").hidden = true;
+    renderAILog();
+  }
+}
+// Self-hosted fallback: Gemini function calling through /api/llm (key stays on the server).
+async function geminiAgent(system, history, tools) {
+  const contents = history.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] }));
+  const decl = tools.map((t) => ({ name: t.name, description: t.description, parameters: Object.keys(t.inputSchema.properties).length ? t.inputSchema : undefined }));
+  for (let round = 0; round < 7; round++) {
+    const res = await fetch("api/llm", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, tools: [{ functionDeclarations: decl }] }) }).catch(() => null);
+    if (!res || !res.ok) throw new Error(res && res.status === 503 ? "The AI analyst needs GEMINI_API_KEY set on the server (see README), or open this app inside claude.ai." : "The AI analyst is not reachable from this copy of the app. Open it in claude.ai, or deploy with the /api/llm function (see README).");
+    const j = await res.json();
+    const parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+    contents.push({ role: "model", parts });
+    const calls = parts.filter((p) => p.functionCall);
+    const text = parts.filter((p) => p.text).map((p) => p.text).join("");
+    if (text) { AI.streaming = text; renderAILog(text); }
+    if (!calls.length) return text || "_No answer returned._";
+    const out = [];
+    for (const p of calls) {
+      const tool = tools.find((t) => t.name === p.functionCall.name);
+      let result; try { result = tool ? await tool.execute(p.functionCall.args || {}) : "Error: unknown tool"; } catch (e) { result = "Error: " + e.message; }
+      out.push({ functionResponse: { name: p.functionCall.name, response: { result } } });
+    }
+    contents.push({ role: "user", parts: out });
+  }
+  return "_Stopped after too many tool rounds. Ask a narrower question._";
+}
+function mdLite(s) {
+  const lines = esc(s).split(/\n/); let html = "", inList = false, para = [];
+  const inline = (t) => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<i>$2</i>").replace(/_(.+?)_/g, "<i>$1</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const flush = () => { if (para.length) { html += `<p>${inline(para.join(" "))}</p>`; para = []; } };
+  for (const raw of lines) {
+    const l = raw.trim();
+    if (/^[-*•]\s+/.test(l) || /^\d+\.\s+/.test(l)) { flush(); if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inline(l.replace(/^([-*•]|\d+\.)\s+/, ""))}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (/^#{1,4}\s/.test(l)) { flush(); html += `<h4>${inline(l.replace(/^#+\s/, ""))}</h4>`; continue; }
+    if (/^\|/.test(l)) { flush(); if (/^\|[\s|:-]+\|$/.test(l)) continue; html += `<div class="small mono">${inline(l)}</div>`; continue; }
+    if (!l) { flush(); continue; }
+    para.push(l);
+  }
+  flush(); if (inList) html += "</ul>";
+  return html;
+}
+
+boot();
+</script>

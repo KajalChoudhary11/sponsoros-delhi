@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node scripts/build_static.js",
+  "outputDirectory": "public",
+  "functions": { "api/llm.js": { "maxDuration": 60 } }
+}
